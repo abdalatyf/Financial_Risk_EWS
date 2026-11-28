@@ -97,33 +97,30 @@ table 'financial_risk_ews_db vw_powerbi_bank_risk_wide'
 
 	column C4_HTM_Loss_to_Equity
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 75881033-7bd3-4043-b696-5a8d7e7a7f9f
 		summarizeBy: sum
 		sourceColumn: C4_HTM_Loss_to_Equity
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column C5_Total_Sec_Loss_to_Equity
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: e2c0480e-f46f-4aae-bc98-54a5ef6e9c63
 		summarizeBy: sum
 		sourceColumn: C5_Total_Sec_Loss_to_Equity
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column C6_Tier1_after_HTM_Loss
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 10cc9b57-6af2-4d6d-bb67-d36aded5b5ca
 		summarizeBy: sum
 		sourceColumn: C6_Tier1_after_HTM_Loss
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column C7_Sec_Loss_to_RWA
 		dataType: double
@@ -155,13 +152,12 @@ table 'financial_risk_ews_db vw_powerbi_bank_risk_wide'
 
 	column L1b_Foreign_Deposit_Share
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: a62e23c7-4376-4abe-a1e2-30a543378c0a
 		summarizeBy: sum
 		sourceColumn: L1b_Foreign_Deposit_Share
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column L2_Liquid_Assets_to_Assets
 		dataType: double
@@ -183,13 +179,12 @@ table 'financial_risk_ews_db vw_powerbi_bank_risk_wide'
 
 	column L4_Deposit_Growth_YoY
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: fcffe010-2313-4d98-a23d-8607cf6505ab
 		summarizeBy: sum
 		sourceColumn: L4_Deposit_Growth_YoY
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column L5_Noninterest_Bearing_Share
 		dataType: double
@@ -242,13 +237,12 @@ table 'financial_risk_ews_db vw_powerbi_bank_risk_wide'
 
 	column S1_HTM_Concentration
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: bb1e561b-4705-427a-8047-9ee4c31e6053
 		summarizeBy: sum
 		sourceColumn: S1_HTM_Concentration
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column S2_HTM_Loss_to_Assets
 		dataType: double
@@ -262,13 +256,12 @@ table 'financial_risk_ews_db vw_powerbi_bank_risk_wide'
 
 	column S3_HTM_Fair_Value_Decline
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 2b23da1f-1486-46f8-82ea-28d6b3fb2328
 		summarizeBy: sum
 		sourceColumn: S3_HTM_Fair_Value_Decline
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column S4_Total_Securities_Share
 		dataType: double
@@ -292,23 +285,21 @@ table 'financial_risk_ews_db vw_powerbi_bank_risk_wide'
 
 	column K2_CI_Share
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 0ac3fd6d-cd93-4ee2-96a8-aa57d8171557
 		summarizeBy: sum
 		sourceColumn: K2_CI_Share
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column K3_CRE_Share
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: e122d670-1b62-4a10-a9d7-5800d9bfec64
 		summarizeBy: sum
 		sourceColumn: K3_CRE_Share
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column K4_Loan_HHI
 		dataType: double
@@ -322,13 +313,12 @@ table 'financial_risk_ews_db vw_powerbi_bank_risk_wide'
 
 	column P1_ROA_Annualized
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 4c94c54a-b38a-4e57-ba77-4438a7c0915f
 		summarizeBy: sum
 		sourceColumn: P1_ROA_Annualized
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column P2_ROE_Annualized
 		dataType: double
@@ -362,13 +352,12 @@ table 'financial_risk_ews_db vw_powerbi_bank_risk_wide'
 
 	column M1_Stock_Drawdown
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 2105dd0b-aa55-4acf-ac6e-b1ff18d2b47a
 		summarizeBy: sum
 		sourceColumn: M1_Stock_Drawdown
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column M2_Stock_Volatility_60d
 		dataType: double
@@ -382,13 +371,12 @@ table 'financial_risk_ews_db vw_powerbi_bank_risk_wide'
 
 	column M3_Fed_Rate_Change_YoY
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: e097ccc1-967a-4df4-99aa-498f230baf87
 		summarizeBy: sum
 		sourceColumn: M3_Fed_Rate_Change_YoY
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column EWS_Composite_Score
 		dataType: double
