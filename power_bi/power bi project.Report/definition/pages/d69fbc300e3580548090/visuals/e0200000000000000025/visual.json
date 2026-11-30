@@ -88,6 +88,25 @@
               "displayName": "L3 Fragility Ratio (x)"
             }
           ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "KPI_Loan_Amount_Latest"
+                }
+              },
+              "queryRef": "_Measures.KPI_Loan_Amount_Latest",
+              "nativeQueryRef": "Loan Book Size",
+              "displayName": "Loan Book Size"
+            }
+          ]
         }
       }
     },
@@ -370,7 +389,14 @@
             "bubbleSize": {
               "expr": {
                 "Literal": {
-                  "Value": "16L"
+                  "Value": "22L"
+                }
+              }
+            },
+            "markerRangeType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'auto'"
                 }
               }
             },
@@ -470,13 +496,15 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'60% Uninsured'"
+                  "Value": "'High-risk zone (60%+)'"
                 }
               }
             },
             "value": {
-              "Literal": {
-                "Value": "0.6D"
+              "expr": {
+                "Literal": {
+                  "Value": "0.6D"
+                }
               }
             },
             "lineColor": {
@@ -533,6 +561,20 @@
                       "Value": "'#F8FAFC'"
                     }
                   }
+                }
+              }
+            },
+            "dataLabelHorizontalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'right'"
+                }
+              }
+            },
+            "dataLabelVerticalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'above'"
                 }
               }
             },
@@ -550,6 +592,13 @@
                 }
               }
             },
+            "shadeColorMatchStroke": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "shadeColor": {
               "solid": {
                 "color": {
@@ -564,10 +613,13 @@
             "shadeTransparency": {
               "expr": {
                 "Literal": {
-                  "Value": "85D"
+                  "Value": "82D"
                 }
               }
             }
+          },
+          "selector": {
+            "id": "0"
           }
         }
       ],
@@ -584,13 +636,15 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'1.0x Insolvent on Full Run'"
+                  "Value": "'1.0x Full-Run Threshold'"
                 }
               }
             },
             "value": {
-              "Literal": {
-                "Value": "1.0D"
+              "expr": {
+                "Literal": {
+                  "Value": "1.0D"
+                }
               }
             },
             "lineColor": {
@@ -649,7 +703,24 @@
                   }
                 }
               }
+            },
+            "dataLabelHorizontalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "dataLabelVerticalPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'above'"
+                }
+              }
             }
+          },
+          "selector": {
+            "id": "0"
           }
         }
       ]
@@ -782,7 +853,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'X = L1 uninsured ratio · Y = L3 fragility ratio (latest selected quarter) · Shaded = High-risk zone'"
+                  "Value": "'X = L1 uninsured ratio · Y = L3 fragility ratio · size = loan book · shaded = High-risk zone'"
                 }
               }
             },

@@ -301,8 +301,10 @@
               }
             },
             "value": {
-              "Literal": {
-                "Value": "0.065D"
+              "expr": {
+                "Literal": {
+                  "Value": "0.065D"
+                }
               }
             },
             "lineColor": {
@@ -362,6 +364,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "0"
           }
         }
       ]
