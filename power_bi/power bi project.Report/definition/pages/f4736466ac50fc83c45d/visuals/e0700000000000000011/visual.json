@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "e0700000000000000011",
   "position": {
-    "x": 1115,
-    "y": 28,
+    "x": 1095,
+    "y": 24,
     "z": 2100,
-    "height": 30,
-    "width": 580,
+    "height": 36,
+    "width": 595,
     "tabOrder": 2100
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "SCREEN 07 / 09 · HISTORICAL SNAPSHOT Q4 2022",
+                    "value": "SCREEN 07 / 09 · LATEST QUARTER IN SELECTION",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

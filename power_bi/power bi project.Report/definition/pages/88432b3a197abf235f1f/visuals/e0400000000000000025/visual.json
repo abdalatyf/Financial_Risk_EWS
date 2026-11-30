@@ -156,6 +156,13 @@
                 }
               }
             },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "gridlineColor": {
               "solid": {
                 "color": {
@@ -164,6 +171,20 @@
                       "Value": "'#1E334D'"
                     }
                   }
+                }
+              }
+            },
+            "gridlineThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
                 }
               }
             },
@@ -261,6 +282,88 @@
             }
           }
         }
+      ],
+      "y1AxisReferenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PCA 6.5%'"
+                }
+              }
+            },
+            "value": {
+              "Literal": {
+                "Value": "0.065D"
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F59E0B'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'back'"
+                }
+              }
+            },
+            "dataLabelShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataLabelText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Name'"
+                }
+              }
+            },
+            "dataLabelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F59E0B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -339,7 +442,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Regulatory CET1 Ratio Trajectory'"
+                  "Value": "'CET1 vs. PCA Reference'"
                 }
               }
             },
@@ -391,7 +494,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'C1 Common Equity Tier 1 (%) vs. 6.5% Well-Capitalized threshold'"
+                  "Value": "'C1 over time (%) · 6.5% well-capitalized line'"
                 }
               }
             },

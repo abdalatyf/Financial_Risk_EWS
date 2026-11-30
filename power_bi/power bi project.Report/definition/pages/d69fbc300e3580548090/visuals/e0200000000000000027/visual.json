@@ -71,8 +71,8 @@
                 }
               },
               "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.L5_Noninterest_Bearing_Share)",
-              "nativeQueryRef": "L5 Noninterest-bearing share",
-              "displayName": "L5 Noninterest-bearing share"
+              "nativeQueryRef": "L5 NIB share",
+              "displayName": "L5 NIB share"
             }
           ]
         }
@@ -176,6 +176,13 @@
                 }
               }
             },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "gridlineColor": {
               "solid": {
                 "color": {
@@ -184,6 +191,20 @@
                       "Value": "'#1E334D'"
                     }
                   }
+                }
+              }
+            },
+            "gridlineThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
                 }
               }
             },
@@ -377,7 +398,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Deposit Velocity & NIB Share'"
+                  "Value": "'Deposit Dynamics'"
                 }
               }
             },
@@ -429,7 +450,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'L4 YoY deposit growth vs. L5 noninterest-bearing deposit share (2008–2022)'"
+                  "Value": "'L4 deposit growth YoY · L5 non-interest-bearing share (%)'"
                 }
               }
             },

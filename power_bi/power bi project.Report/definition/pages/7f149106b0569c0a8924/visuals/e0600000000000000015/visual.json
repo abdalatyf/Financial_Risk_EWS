@@ -3,7 +3,7 @@
   "name": "e0600000000000000015",
   "position": {
     "x": 367,
-    "y": 62,
+    "y": 64,
     "z": 2200,
     "height": 116,
     "width": 1480,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "CRE & Loan Portfolio Concentration",
+                    "value": "CRE Concentration",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "28pt",

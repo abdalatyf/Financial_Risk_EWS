@@ -38,12 +38,42 @@
                       "Entity": "financial_risk_ews_db dim_bank"
                     }
                   },
+                  "Property": "ticker"
+                }
+              },
+              "queryRef": "financial_risk_ews_db dim_bank.ticker",
+              "nativeQueryRef": "ticker",
+              "displayName": "Ticker"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financial_risk_ews_db dim_bank"
+                    }
+                  },
+                  "Property": "idrssd"
+                }
+              },
+              "queryRef": "financial_risk_ews_db dim_bank.idrssd",
+              "nativeQueryRef": "idrssd",
+              "displayName": "IDRSSD"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financial_risk_ews_db dim_bank"
+                    }
+                  },
                   "Property": "tier_label"
                 }
               },
               "queryRef": "financial_risk_ews_db dim_bank.tier_label",
               "nativeQueryRef": "tier_label",
-              "displayName": "Peer Group"
+              "displayName": "Group"
             }
           ]
         }
@@ -119,7 +149,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -197,7 +227,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             }
@@ -307,7 +337,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Selected Institution'"
+                  "Value": "'Identification & Selector'"
                 }
               }
             },
@@ -359,7 +389,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filtered via Bank / Quarter slicers'"
+                  "Value": "'Click any bank row to cross-filter'"
                 }
               }
             },

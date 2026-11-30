@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "K2_CI_Share"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_K2_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.K2_CI_Share)",
+              "queryRef": "_Measures.KPI_K2_Latest",
               "nativeQueryRef": "K2 C&I SHARE",
               "displayName": "K2 C&I SHARE"
             }

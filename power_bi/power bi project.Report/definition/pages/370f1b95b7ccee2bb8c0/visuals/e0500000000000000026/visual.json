@@ -156,6 +156,13 @@
                 }
               }
             },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "gridlineColor": {
               "solid": {
                 "color": {
@@ -164,6 +171,20 @@
                       "Value": "'#1E334D'"
                     }
                   }
+                }
+              }
+            },
+            "gridlineThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
                 }
               }
             },
@@ -300,7 +321,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net Interest Income / Assets'"
+                  "Value": "'NII to Assets'"
                 }
               }
             },
@@ -352,7 +373,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'P4 Asset yield spread proxy (2008–2022)'"
+                  "Value": "'P4 proxy (annualized, %)'"
                 }
               }
             },

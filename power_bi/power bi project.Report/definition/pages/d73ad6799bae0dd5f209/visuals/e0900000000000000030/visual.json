@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "C1_CET1_Ratio"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_C1_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.C1_CET1_Ratio)",
+              "queryRef": "_Measures.KPI_C1_Latest",
               "nativeQueryRef": "C1 CET1 RATIO",
               "displayName": "C1 CET1 RATIO"
             }

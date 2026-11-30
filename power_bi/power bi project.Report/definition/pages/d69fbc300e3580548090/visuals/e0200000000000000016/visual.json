@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Message: Heavy reliance on uninsured deposits left casualties with fragile liquidity buffers against a sudden bank run.",
+                    "value": "Message: SVB and its peers sit in the high-risk corner: high uninsured share (>= 60%) and high fragility (>= 1.0x).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

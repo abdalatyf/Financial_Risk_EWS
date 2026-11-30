@@ -3,7 +3,7 @@
   "name": "e0900000000000000015",
   "position": {
     "x": 367,
-    "y": 62,
+    "y": 64,
     "z": 2200,
     "height": 116,
     "width": 1480,
@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Single-institution forensic profile across all 16 EWS indicators (default: Silicon Valley Bank · Q4 2022)",
+                    "value": "Institution forensic profile across all 16 EWS indicators — click any bank row or use global slicers",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",

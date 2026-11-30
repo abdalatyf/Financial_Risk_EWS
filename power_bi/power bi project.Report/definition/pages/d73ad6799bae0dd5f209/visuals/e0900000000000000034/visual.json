@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "C6_Tier1_after_HTM_Loss"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_C6_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.C6_Tier1_after_HTM_Loss)",
+              "queryRef": "_Measures.KPI_C6_Latest",
               "nativeQueryRef": "C6 ADJ TIER 1 RATIO",
               "displayName": "C6 ADJ TIER 1 RATIO"
             }

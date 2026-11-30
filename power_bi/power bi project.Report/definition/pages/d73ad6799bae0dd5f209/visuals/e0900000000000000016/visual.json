@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Message: Clicking any bank in the selector or Bank slicer updates all 16 capital, liquidity, securities, and market KPIs.",
+                    "value": "Message: Selecting any bank or quarter updates all 16 capital, liquidity, securities, credit, and market KPIs live.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "●  Casualties (Failed Mar 2023)",
+                    "value": "●  Crisis Casualty",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -44,7 +44,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "●  High-stress (Regional Peers)",
+                    "value": "●  High-Stress Survivor",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -56,7 +56,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "●  Regional (Healthy Control)",
+                    "value": "●  Regional Peer",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -68,11 +68,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "●  G-SIBs (Systemic Anchors)",
+                    "value": "●  Mega G-SIB",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
-                      "color": "#94A3B8"
+                      "color": "#A78BFA"
                     }
                   }
                 ]

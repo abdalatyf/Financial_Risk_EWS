@@ -17,23 +17,18 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "EWS_Composite_Score"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_EWS_Score_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.EWS_Composite_Score)",
-              "nativeQueryRef": "EWS Composite Score",
-              "displayName": "EWS Composite Score"
+              "queryRef": "_Measures.KPI_EWS_Score_Latest",
+              "nativeQueryRef": "EWS Score",
+              "displayName": "EWS Score"
             }
           ]
         }
@@ -94,7 +89,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bank-quarter risk score (0–100)'"
+                  "Value": "'Score 0–100 (latest selected Q)'"
                 }
               }
             },

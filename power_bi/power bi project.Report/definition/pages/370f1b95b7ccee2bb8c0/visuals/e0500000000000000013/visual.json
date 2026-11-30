@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "e0500000000000000013",
   "position": {
-    "x": 1748,
+    "x": 1744,
     "y": 24,
     "z": 2160,
-    "height": 30,
-    "width": 58,
+    "height": 34,
+    "width": 60,
     "tabOrder": 2160
   },
   "visual": {
@@ -18,7 +18,7 @@
             "tileShape": {
               "expr": {
                 "Literal": {
-                  "Value": "'roundedRectangle'"
+                  "Value": "'rectangleRounded'"
                 }
               }
             },
@@ -36,7 +36,7 @@
             "tileShape": {
               "expr": {
                 "Literal": {
-                  "Value": "'roundedRectangle'"
+                  "Value": "'rectangleRounded'"
                 }
               }
             }

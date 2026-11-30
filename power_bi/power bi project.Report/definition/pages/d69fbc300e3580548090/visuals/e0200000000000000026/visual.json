@@ -176,6 +176,13 @@
                 }
               }
             },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "gridlineColor": {
               "solid": {
                 "color": {
@@ -184,6 +191,20 @@
                       "Value": "'#1E334D'"
                     }
                   }
+                }
+              }
+            },
+            "gridlineThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
                 }
               }
             },
@@ -364,7 +385,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Wholesale & FHLB Borrowing Reliance'"
+                  "Value": "'Funding Sources'"
                 }
               }
             },
@@ -416,7 +437,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'F1a Short-term borrowings & F1b FHLB advances (% of assets, 2008–2022)'"
+                  "Value": "'F1a short-term borrowings · F1b FHLB advances (% of assets)'"
                 }
               }
             },

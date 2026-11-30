@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "C1_CET1_Ratio"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_C1_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.C1_CET1_Ratio)",
+              "queryRef": "_Measures.KPI_C1_Latest",
               "nativeQueryRef": "C1 CET1 Ratio",
               "displayName": "C1 CET1 Ratio"
             }
@@ -428,63 +423,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fe040000000000000002",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "financial_risk_ews_db dim_quarter"
-              }
-            },
-            "Property": "quarter_id"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "financial_risk_ews_db dim_quarter",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "quarter_id"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2022-Q4'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
   }
 }

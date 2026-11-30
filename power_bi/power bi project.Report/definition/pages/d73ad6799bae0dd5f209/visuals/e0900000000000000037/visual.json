@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "L4_Deposit_Growth_YoY"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_L4_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.L4_Deposit_Growth_YoY)",
+              "queryRef": "_Measures.KPI_L4_Latest",
               "nativeQueryRef": "L4 DEPOSIT GROWTH",
               "displayName": "L4 DEPOSIT GROWTH"
             }

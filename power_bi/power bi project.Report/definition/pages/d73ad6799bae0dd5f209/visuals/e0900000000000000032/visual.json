@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "C4_HTM_Loss_to_Equity"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_C4_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.C4_HTM_Loss_to_Equity)",
+              "queryRef": "_Measures.KPI_C4_Latest",
               "nativeQueryRef": "C4 HTM LOSS / EQUITY",
               "displayName": "C4 HTM LOSS / EQUITY"
             }

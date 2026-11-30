@@ -3,7 +3,12 @@ table _Measures
 
 	measure Supervisory_Alert_Badge =
 			
-			VAR Score = SELECTEDVALUE('financial_risk_ews_db vw_powerbi_executive_summary'[ews_score])
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			VAR Score =
+			    CALCULATE(
+			        AVERAGE('financial_risk_ews_db vw_powerbi_executive_summary'[ews_score]),
+			        'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ
+			    )
 			RETURN
 			    SWITCH(
 			        TRUE(),
@@ -13,6 +18,7 @@ table _Measures
 			        Score >= 45,    "🟡 YELLOW — WATCHLIST",
 			        "🟢 GREEN — NORMAL"
 			    )
+		displayFolder: Snapshot KPIs
 		lineageTag: ed6be5c8-9bb6-41a8-ae91-0c92d7b1874a
 
 	measure Critical_Banks_Count =
@@ -22,6 +28,7 @@ table _Measures
 			    'financial_risk_ews_db vw_powerbi_executive_summary'[alert_level] = "RED"
 			)
 		formatString: 0
+		displayFolder: Snapshot KPIs
 		lineageTag: 4c92a7b1-8d3e-46f0-9b12-e8a4c1d90f01
 
 	measure 'Traditional Baseline (C1 + P1)' =
@@ -34,6 +41,267 @@ table _Measures
 		dataCategory: Uncategorized
 
 		formatStringDefinition = "0.00"
+
+	measure KPI_EWS_Score_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_executive_summary'[ews_score]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.00
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000001
+
+	measure KPI_Critical_Banks_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(DISTINCTCOUNT('financial_risk_ews_db vw_powerbi_executive_summary'[bank_id]), 'financial_risk_ews_db vw_powerbi_executive_summary'[alert_level] = "RED", 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000002
+
+	measure KPI_Uninsured_Ratio_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_executive_summary'[uninsured_deposit_ratio]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000003
+
+	measure KPI_L1_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[L1_Consolidated_Uninsured_Share]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000004
+
+	measure KPI_L1a_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[L1a_Domestic_Uninsured_Share]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000005
+
+	measure KPI_L2_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[L2_Liquid_Assets_to_Assets]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000006
+
+	measure KPI_L3_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[L3_Liquidity_Fragility_Ratio]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: #,0.00"x"
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000007
+
+	measure KPI_L4_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[L4_Deposit_Growth_YoY]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000008
+
+	measure KPI_F1_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[F1_Borrowings_to_Assets]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000009
+
+	measure KPI_S1_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[S1_HTM_Concentration]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000010
+
+	measure KPI_S2_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[S2_HTM_Loss_to_Assets]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000011
+
+	measure KPI_S3_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[S3_HTM_Fair_Value_Decline]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000012
+
+	measure KPI_S4_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[S4_Total_Securities_Share]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000013
+
+	measure KPI_C1_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[C1_CET1_Ratio]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000014
+
+	measure KPI_C2_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[C2_Tier1_Ratio]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000015
+
+	measure KPI_C3_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[C3_Equity_to_Assets]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000016
+
+	measure KPI_C4_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[C4_HTM_Loss_to_Equity]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000017
+
+	measure KPI_C5_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[C5_Total_Sec_Loss_to_Equity]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000018
+
+	measure KPI_C6_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[C6_Tier1_after_HTM_Loss]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000019
+
+	measure KPI_C7_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[C7_Sec_Loss_to_RWA]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000020
+
+	measure KPI_P1_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[P1_ROA_Annualized]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000021
+
+	measure KPI_P2_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[P2_ROE_Annualized]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000022
+
+	measure KPI_P3_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[P3_NII_Growth_YoY]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000023
+
+	measure KPI_P4_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[P4_NII_to_Assets]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000024
+
+	measure KPI_K2_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[K2_CI_Share]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000025
+
+	measure KPI_K3_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[K3_CRE_Share]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000026
+
+	measure KPI_K4_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[K4_Loan_HHI]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: #,0
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000027
+
+	measure KPI_M1_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[M1_Stock_Drawdown]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000028
+
+	measure KPI_M2_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[M2_Stock_Volatility_60d]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000029
+
+	measure KPI_M3_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(AVERAGE('financial_risk_ews_db vw_powerbi_bank_risk_wide'[M3_Fed_Rate_Change_YoY]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000030
+
+	measure KPI_Loan_Amount_Latest =
+			
+			VAR MaxQ = MAX('financial_risk_ews_db dim_quarter'[quarter_id])
+			RETURN CALCULATE(SUM('financial_risk_ews_db vw_powerbi_loan_concentration'[loan_amount]), 'financial_risk_ews_db dim_quarter'[quarter_id] = MaxQ)
+		formatString: $#,0
+		displayFolder: Snapshot KPIs
+		lineageTag: 11a10001-0001-4000-8000-000000000031
+
+	measure Group_Color_Hex =
+			
+			SWITCH(
+			    SELECTEDVALUE('financial_risk_ews_db dim_bank'[tier_label]),
+			    "Crisis Casualty",      "#EF4444",
+			    "High-Stress Survivor", "#F59E0B",
+			    "Regional Peer",        "#22D3EE",
+			    "Mega G-SIB",           "#A78BFA",
+			    "#94A3B8"
+			)
+		displayFolder: Visual Helpers
+		lineageTag: 11a10001-0001-4000-8000-000000000032
 
 	column Column
 		isHidden
@@ -52,4 +320,3 @@ table _Measures
 	annotation PBI_Id = 549e43ab519148908cfece71c72865ed
 
 	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
-

@@ -727,7 +727,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Systemic EWS Score Heatmap (2008–2022)'"
+                  "Value": "'Historical Threat Matrix (2008–2022)'"
                 }
               }
             },
@@ -779,7 +779,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Composite score by bank and quarter · Green <45 · Yellow 45–59.9 · Amber 60–79.9 · Red ≥80'"
+                  "Value": "'Composite EWS Score by bank and quarter · Green <45 · Yellow 45–59.9 · Amber 60–79.9 · Red ≥80'"
                 }
               }
             },

@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "S3_HTM_Fair_Value_Decline"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_S3_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.S3_HTM_Fair_Value_Decline)",
+              "queryRef": "_Measures.KPI_S3_Latest",
               "nativeQueryRef": "S3 HTM FV DECLINE",
               "displayName": "S3 HTM FV DECLINE"
             }

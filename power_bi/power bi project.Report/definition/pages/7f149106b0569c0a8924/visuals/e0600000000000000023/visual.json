@@ -55,23 +55,18 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_loan_concentration"
-                        }
-                      },
-                      "Property": "loan_amount"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "KPI_Loan_Amount_Latest"
                 }
               },
-              "queryRef": "Sum(financial_risk_ews_db vw_powerbi_loan_concentration.loan_amount)",
-              "nativeQueryRef": "Loan Share",
-              "displayName": "Loan Share"
+              "queryRef": "_Measures.KPI_Loan_Amount_Latest",
+              "nativeQueryRef": "Loan Volume",
+              "displayName": "Loan Volume"
             }
           ]
         }
@@ -175,6 +170,13 @@
                 }
               }
             },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "gridlineColor": {
               "solid": {
                 "color": {
@@ -183,6 +185,20 @@
                       "Value": "'#1E334D'"
                     }
                   }
+                }
+              }
+            },
+            "gridlineThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
                 }
               }
             },
@@ -325,7 +341,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Loan Portfolio Mix by Sector (Q4 2022)'"
+                  "Value": "'Loan Mix by Sector'"
                 }
               }
             },
@@ -377,7 +393,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'100% composition across all 6 loan sectors (vw_powerbi_loan_concentration)'"
+                  "Value": "'100% stacked composition across all 6 loan sectors (latest selected quarter)'"
                 }
               }
             },
@@ -445,63 +461,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "f06mix",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "financial_risk_ews_db dim_quarter"
-              }
-            },
-            "Property": "quarter_id"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "financial_risk_ews_db dim_quarter",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "quarter_id"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2022-Q4'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
   }
 }

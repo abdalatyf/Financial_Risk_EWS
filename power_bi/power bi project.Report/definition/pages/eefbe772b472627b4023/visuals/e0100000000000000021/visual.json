@@ -23,10 +23,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Critical_Banks_Count"
+                  "Property": "KPI_Critical_Banks_Latest"
                 }
               },
-              "queryRef": "_Measures.Critical_Banks_Count",
+              "queryRef": "_Measures.KPI_Critical_Banks_Latest",
               "nativeQueryRef": "Critical Banks",
               "displayName": "Critical Banks"
             }
@@ -423,63 +423,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fe010000000000000002",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "financial_risk_ews_db dim_quarter"
-              }
-            },
-            "Property": "quarter_id"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "financial_risk_ews_db dim_quarter",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "quarter_id"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2022-Q4'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
   }
 }

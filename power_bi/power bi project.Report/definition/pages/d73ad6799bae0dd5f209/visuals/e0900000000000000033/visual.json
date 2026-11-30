@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "C5_Total_Sec_Loss_to_Equity"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_C5_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.C5_Total_Sec_Loss_to_Equity)",
+              "queryRef": "_Measures.KPI_C5_Latest",
               "nativeQueryRef": "C5 SEC LOSS / EQUITY",
               "displayName": "C5 SEC LOSS / EQUITY"
             }

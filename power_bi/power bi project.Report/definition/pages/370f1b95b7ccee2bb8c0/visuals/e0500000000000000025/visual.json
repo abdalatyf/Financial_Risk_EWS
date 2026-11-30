@@ -156,6 +156,13 @@
                 }
               }
             },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "gridlineColor": {
               "solid": {
                 "color": {
@@ -164,6 +171,20 @@
                       "Value": "'#1E334D'"
                     }
                   }
+                }
+              }
+            },
+            "gridlineThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
                 }
               }
             },
@@ -287,7 +308,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net Interest Income Growth (YoY)'"
+                  "Value": "'Net Interest Income Growth'"
                 }
               }
             },
@@ -339,7 +360,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'P3 YoY growth rate (2008–2022)'"
+                  "Value": "'P3 YoY (%)'"
                 }
               }
             },

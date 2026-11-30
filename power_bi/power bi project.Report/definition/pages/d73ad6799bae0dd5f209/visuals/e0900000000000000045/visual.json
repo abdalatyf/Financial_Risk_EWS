@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "M3_Fed_Rate_Change_YoY"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_M3_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.M3_Fed_Rate_Change_YoY)",
+              "queryRef": "_Measures.KPI_M3_Latest",
               "nativeQueryRef": "M3 FED RATE CHG",
               "displayName": "M3 FED RATE CHG"
             }

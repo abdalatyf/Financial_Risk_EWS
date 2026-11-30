@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "L3_Liquidity_Fragility_Ratio"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_L3_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.L3_Liquidity_Fragility_Ratio)",
+              "queryRef": "_Measures.KPI_L3_Latest",
               "nativeQueryRef": "L3 FRAGILITY RATIO",
               "displayName": "L3 FRAGILITY RATIO"
             }

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Message: Banks appeared well-capitalized on paper (C1/C2 > 10%), yet HTM losses wiped out Tier 1 buffers at casualties.",
+                    "value": "Message: Reported capital looks compliant; under the HTM-loss scenario the cushion shrinks sharply.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

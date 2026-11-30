@@ -17,21 +17,16 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "L1_Consolidated_Uninsured_Share"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_L1_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.L1_Consolidated_Uninsured_Share)",
+              "queryRef": "_Measures.KPI_L1_Latest",
               "nativeQueryRef": "L1 UNINSURED SHARE",
               "displayName": "L1 UNINSURED SHARE"
             }

@@ -156,6 +156,13 @@
                 }
               }
             },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "gridlineColor": {
               "solid": {
                 "color": {
@@ -164,6 +171,20 @@
                       "Value": "'#1E334D'"
                     }
                   }
+                }
+              }
+            },
+            "gridlineThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
                 }
               }
             },
@@ -287,7 +308,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unrealized Securities Loss / RWA'"
+                  "Value": "'Securities Loss to RWA'"
                 }
               }
             },
@@ -339,7 +360,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'C7 Unrecognized HTM + AFS loss burden (% of RWA, 2008–2022)'"
+                  "Value": "'C7 Unrecognized HTM + AFS loss burden (% of RWA)'"
                 }
               }
             },

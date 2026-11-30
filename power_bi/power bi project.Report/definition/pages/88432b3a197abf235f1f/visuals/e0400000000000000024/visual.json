@@ -36,41 +36,31 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "C2_Tier1_Ratio"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_C2_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.C2_Tier1_Ratio)",
+              "queryRef": "_Measures.KPI_C2_Latest",
               "nativeQueryRef": "C2 Reported Tier 1 (%)",
               "displayName": "C2 Reported Tier 1 (%)"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                        }
-                      },
-                      "Property": "C6_Tier1_after_HTM_Loss"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_C6_Latest"
                 }
               },
-              "queryRef": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.C6_Tier1_after_HTM_Loss)",
+              "queryRef": "_Measures.KPI_C6_Latest",
               "nativeQueryRef": "C6 Tier 1 after HTM loss (%)",
               "displayName": "C6 Tier 1 after HTM loss (%)"
             }
@@ -81,18 +71,13 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Measure": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "financial_risk_ews_db vw_powerbi_bank_risk_wide"
-                      }
-                    },
-                    "Property": "C6_Tier1_after_HTM_Loss"
+                  "SourceRef": {
+                    "Entity": "_Measures"
                   }
                 },
-                "Function": 1
+                "Property": "KPI_C6_Latest"
               }
             },
             "direction": "Ascending"
@@ -181,6 +166,13 @@
                 }
               }
             },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "gridlineColor": {
               "solid": {
                 "color": {
@@ -189,6 +181,20 @@
                       "Value": "'#1E334D'"
                     }
                   }
+                }
+              }
+            },
+            "gridlineThickness": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
                 }
               }
             },
@@ -270,7 +276,7 @@
             }
           },
           "selector": {
-            "metadata": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.C2_Tier1_Ratio)"
+            "metadata": "_Measures.KPI_C2_Latest"
           }
         },
         {
@@ -288,7 +294,89 @@
             }
           },
           "selector": {
-            "metadata": "Avg(financial_risk_ews_db vw_powerbi_bank_risk_wide.C6_Tier1_after_HTM_Loss)"
+            "metadata": "_Measures.KPI_C6_Latest"
+          }
+        }
+      ],
+      "y1AxisReferenceLine": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "displayName": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PCA 6.0% Well-Cap'"
+                }
+              }
+            },
+            "value": {
+              "Literal": {
+                "Value": "0.06D"
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F59E0B'"
+                    }
+                  }
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "style": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'back'"
+                }
+              }
+            },
+            "dataLabelShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataLabelText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Name'"
+                }
+              }
+            },
+            "dataLabelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F59E0B'"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       ]
@@ -369,7 +457,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reported vs. HTM-Adjusted Tier 1 Capital (Q4 2022)'"
+                  "Value": "'Capital Under HTM-Loss Scenario'"
                 }
               }
             },
@@ -421,7 +509,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'C2 Reported Tier 1 vs. C6 Tier 1 after unrealized HTM losses'"
+                  "Value": "'C2 reported vs. C6 after HTM loss (latest selected quarter) · PCA 6% line'"
                 }
               }
             },
@@ -489,63 +577,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "f04bar",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "financial_risk_ews_db dim_quarter"
-              }
-            },
-            "Property": "quarter_id"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "financial_risk_ews_db dim_quarter",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "quarter_id"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'2022-Q4'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
   }
 }
