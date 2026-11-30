@@ -8,11 +8,21 @@ table _Measures
 			    SWITCH(
 			        TRUE(),
 			        ISBLANK(Score), "NO FILING",
-			        Score >= 80,    "🔴 CRITICAL SURVEILLANCE",
-			        Score >= 60,    "🟡 ELEVATED CONCERN",
-			        "🟢 NORMAL CAPITAL"
+			        Score >= 80,    "🔴 RED — CRITICAL",
+			        Score >= 60,    "🟠 AMBER — HIGH RISK",
+			        Score >= 45,    "🟡 YELLOW — WATCHLIST",
+			        "🟢 GREEN — NORMAL"
 			    )
 		lineageTag: ed6be5c8-9bb6-41a8-ae91-0c92d7b1874a
+
+	measure Critical_Banks_Count =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('financial_risk_ews_db vw_powerbi_executive_summary'[bank_id]),
+			    'financial_risk_ews_db vw_powerbi_executive_summary'[alert_level] = "RED"
+			)
+		formatString: 0
+		lineageTag: 4c92a7b1-8d3e-46f0-9b12-e8a4c1d90f01
 
 	measure 'Traditional Baseline (C1 + P1)' =
 			

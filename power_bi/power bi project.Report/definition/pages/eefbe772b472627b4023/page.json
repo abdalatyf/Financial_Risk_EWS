@@ -9,28 +9,36 @@
     "background": [
       {
         "properties": {
-          "image": {
-            "image": {
-              "name": {
+          "color": {
+            "solid": {
+              "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'Screenshot 2026-11-22 215303.png'"
+                    "Value": "'#0B1620'"
                   }
                 }
-              },
-              "url": {
-                "expr": {
-                  "ResourcePackageItem": {
-                    "PackageName": "RegisteredResources",
-                    "PackageType": 1,
-                    "ItemName": "Screenshot_2026-11-22_2153033093777238651674.png"
-                  }
-                }
-              },
-              "scaling": {
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'Fit'"
+                    "Value": "'#0B1620'"
                   }
                 }
               }

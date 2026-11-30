@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "d69fbc300e3580548090",
-  "displayName": "02 - Funding & Run Risk ",
+  "displayName": "02 - Funding & Run Risk",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
@@ -9,28 +9,36 @@
     "background": [
       {
         "properties": {
-          "image": {
-            "image": {
-              "name": {
+          "color": {
+            "solid": {
+              "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'Screenshot 2026-11-14 181001.png'"
+                    "Value": "'#0B1620'"
                   }
                 }
-              },
-              "url": {
-                "expr": {
-                  "ResourcePackageItem": {
-                    "PackageName": "RegisteredResources",
-                    "PackageType": 1,
-                    "ItemName": "Screenshot_2026-11-14_1810019573108886062505.png"
-                  }
-                }
-              },
-              "scaling": {
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'Fit'"
+                    "Value": "'#0B1620'"
                   }
                 }
               }

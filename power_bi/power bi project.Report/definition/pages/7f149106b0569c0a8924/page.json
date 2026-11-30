@@ -3,34 +3,42 @@
   "name": "7f149106b0569c0a8924",
   "displayName": "06 - CRE Concentration",
   "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280,
+  "height": 1080,
+  "width": 1920,
   "objects": {
     "background": [
       {
         "properties": {
-          "image": {
-            "image": {
-              "name": {
+          "color": {
+            "solid": {
+              "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'EWS_UI-UX6.png'"
+                    "Value": "'#0B1620'"
                   }
                 }
-              },
-              "url": {
-                "expr": {
-                  "ResourcePackageItem": {
-                    "PackageName": "RegisteredResources",
-                    "PackageType": 1,
-                    "ItemName": "EWS_UI-UX66547815524246219.png"
-                  }
-                }
-              },
-              "scaling": {
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'Normal'"
+                    "Value": "'#0B1620'"
                   }
                 }
               }

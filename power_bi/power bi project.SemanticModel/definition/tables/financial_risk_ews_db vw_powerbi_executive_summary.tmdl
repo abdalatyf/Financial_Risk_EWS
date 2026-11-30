@@ -70,13 +70,12 @@ table 'financial_risk_ews_db vw_powerbi_executive_summary'
 
 	column ews_score
 		dataType: double
+		formatString: 0.00
 		lineageTag: ba34cf43-0e66-456b-9dbe-682144bc3c67
 		summarizeBy: sum
 		sourceColumn: ews_score
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column alert_level
 		dataType: string

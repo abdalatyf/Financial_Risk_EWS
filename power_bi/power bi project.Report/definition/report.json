@@ -50,42 +50,6 @@
           "type": "BaseTheme"
         }
       ]
-    },
-    {
-      "name": "RegisteredResources",
-      "type": "RegisteredResources",
-      "items": [
-        {
-          "name": "Screenshot_2026-11-14_1810019573108886062505.png",
-          "path": "Screenshot_2026-11-14_1810019573108886062505.png",
-          "type": "Image"
-        },
-        {
-          "name": "Screenshot_2026-11-21_00334417036205930258508.png",
-          "path": "Screenshot_2026-11-21_00334417036205930258508.png",
-          "type": "Image"
-        },
-        {
-          "name": "Screenshot_2026-11-22_2153033093777238651674.png",
-          "path": "Screenshot_2026-11-22_2153033093777238651674.png",
-          "type": "Image"
-        },
-        {
-          "name": "EWS_UI-UX66547815524246219.png",
-          "path": "EWS_UI-UX66547815524246219.png",
-          "type": "Image"
-        },
-        {
-          "name": "EWS_UI-UX79363829587471824.png",
-          "path": "EWS_UI-UX79363829587471824.png",
-          "type": "Image"
-        },
-        {
-          "name": "EWS_UI-UX8394650713397342.png",
-          "path": "EWS_UI-UX8394650713397342.png",
-          "type": "Image"
-        }
-      ]
     }
   ],
   "settings": {
