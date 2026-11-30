@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI_S2_Latest"
+                  "Property": "KPI_Aggregate_HTM_Losses_B"
                 }
               },
-              "queryRef": "_Measures.KPI_S2_Latest",
-              "nativeQueryRef": "HTM Loss / Assets",
-              "displayName": "HTM Loss / Assets"
+              "queryRef": "_Measures.KPI_Aggregate_HTM_Losses_B",
+              "nativeQueryRef": "Aggregate HTM Losses ($B)",
+              "displayName": "Aggregate HTM Losses ($B)"
             }
           ]
         }
@@ -89,7 +89,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Avg unrealized HTM loss / assets'"
+                  "Value": "'HTM book − fair value · latest Q ($B)'"
                 }
               }
             },
@@ -153,7 +153,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F97316'"
+                      "Value": "'#22D3EE'"
                     }
                   }
                 }
@@ -345,7 +345,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'HTM LOSS TO ASSETS'"
+                  "Value": "'AGGREGATE HTM LOSSES ($B)'"
                 }
               }
             },

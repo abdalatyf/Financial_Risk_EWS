@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Comparing our 7-pillar dual-sided EWS score against a traditional CET1 + ROA supervisory baseline",
+                    "value": "Comparing our 7-pillar dual-sided EWS score against a traditional CET1 + ROA baseline + 2023 failure backtest",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",

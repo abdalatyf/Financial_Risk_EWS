@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI_Uninsured_Ratio_Latest"
+                  "Property": "KPI_Total_Uninsured_Exposure_B"
                 }
               },
-              "queryRef": "_Measures.KPI_Uninsured_Ratio_Latest",
-              "nativeQueryRef": "Uninsured Exposure",
-              "displayName": "Uninsured Exposure"
+              "queryRef": "_Measures.KPI_Total_Uninsured_Exposure_B",
+              "nativeQueryRef": "Uninsured Exposure ($B)",
+              "displayName": "Uninsured Exposure ($B)"
             }
           ]
         }
@@ -89,7 +89,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Avg uninsured / total deposits'"
+                  "Value": "'Uninsured deposits · latest Q ($B)'"
                 }
               }
             },
@@ -153,7 +153,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F59E0B'"
+                      "Value": "'#22D3EE'"
                     }
                   }
                 }
@@ -345,7 +345,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'UNINSURED DEPOSIT RATIO'"
+                  "Value": "'TOTAL UNINSURED EXPOSURE ($B)'"
                 }
               }
             },

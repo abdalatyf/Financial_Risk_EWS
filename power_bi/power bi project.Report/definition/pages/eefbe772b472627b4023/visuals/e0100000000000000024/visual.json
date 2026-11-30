@@ -23,6 +23,21 @@
                       "Entity": "financial_risk_ews_db dim_bank"
                     }
                   },
+                  "Property": "tier_label"
+                }
+              },
+              "queryRef": "financial_risk_ews_db dim_bank.tier_label",
+              "nativeQueryRef": "tier_label",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financial_risk_ews_db dim_bank"
+                    }
+                  },
                   "Property": "bank_name"
                 }
               },
@@ -42,11 +57,11 @@
                       "Entity": "financial_risk_ews_db dim_quarter"
                     }
                   },
-                  "Property": "quarter_id"
+                  "Property": "year"
                 }
               },
-              "queryRef": "financial_risk_ews_db dim_quarter.quarter_id",
-              "nativeQueryRef": "quarter_id",
+              "queryRef": "financial_risk_ews_db dim_quarter.year",
+              "nativeQueryRef": "year",
               "active": true
             }
           ]
@@ -70,14 +85,27 @@
                 }
               },
               "queryRef": "Avg(financial_risk_ews_db vw_powerbi_executive_summary.ews_score)",
-              "nativeQueryRef": "EWS",
-              "displayName": "EWS"
+              "nativeQueryRef": "Avg EWS",
+              "displayName": "Avg EWS"
             }
           ]
         }
       },
       "sortDefinition": {
         "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "financial_risk_ews_db dim_bank"
+                  }
+                },
+                "Property": "tier_label"
+              }
+            },
+            "direction": "Ascending"
+          },
           {
             "field": {
               "Column": {
@@ -727,7 +755,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Historical Threat Matrix (2008–2022)'"
+                  "Value": "'Historical Threat Matrix (2008–2022 Annual View)'"
                 }
               }
             },
@@ -779,7 +807,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Composite EWS Score by bank and quarter · Green <45 · Yellow 45–59.9 · Amber 60–79.9 · Red ≥80'"
+                  "Value": "'Annual average EWS Score grouped by Bank Tier (2008–2022) · Green <45 · Yellow 45–59.9 · Amber 60–79.9 · Red ≥80'"
                 }
               }
             },

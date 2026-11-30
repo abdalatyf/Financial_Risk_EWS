@@ -1,0 +1,47 @@
+table dim_failure
+	lineageTag: 9f000001-0001-4000-8000-000000000001
+
+	column bank_id
+		dataType: string
+		lineageTag: 9f000001-0001-4000-8000-000000000002
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [bank_id]
+
+	column bank_name
+		dataType: string
+		lineageTag: 9f000001-0001-4000-8000-000000000003
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [bank_name]
+
+	column failure_date
+		dataType: string
+		lineageTag: 9f000001-0001-4000-8000-000000000004
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [failure_date]
+
+	column failure_quarter_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f000001-0001-4000-8000-000000000005
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [failure_quarter_index]
+
+	partition dim_failure = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "bank_id", STRING,
+				    "bank_name", STRING,
+				    "failure_date", STRING,
+				    "failure_quarter_index", INTEGER,
+				    {
+				        {"SVB", "Silicon Valley Bank", "2023-03-10", 61},
+				        {"SBNY", "Signature Bank", "2023-03-12", 61},
+				        {"SI", "Silvergate Bank", "2023-03-08", 61},
+				        {"FRC", "First Republic Bank", "2023-05-01", 62}
+				    }
+				)

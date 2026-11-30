@@ -170,7 +170,7 @@ class MySQLDataLoader:
             elif year <= 2015: return 'ZIRP & Recovery (2010-2015)'
             elif year <= 2019: return 'Rate Normalization (2016-2019)'
             elif year <= 2021: return 'COVID Deposit Surge (2020-2021)'
-            else: return 'Inflation & Rate Shock (2022-2023)'
+            else: return 'Inflation & Rate Shock (2022)'
 
         dates = pd.to_datetime(df_market['Date'].dropna().unique())
         for d in dates:

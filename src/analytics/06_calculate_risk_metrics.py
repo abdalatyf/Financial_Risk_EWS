@@ -551,12 +551,51 @@ class RiskMetricsCalculator:
                 MAX(CASE WHEN m.metric_code = 'M1' THEN f.metric_value END) AS M1_Stock_Drawdown,
                 MAX(CASE WHEN m.metric_code = 'M2' THEN f.metric_value END) AS M2_Stock_Volatility_60d,
                 MAX(CASE WHEN m.metric_code = 'M3' THEN f.metric_value END) AS M3_Fed_Rate_Change_YoY,
-                MAX(CASE WHEN m.metric_code = 'EWS_SCORE' THEN f.metric_value END) AS EWS_Composite_Score
+                MAX(CASE WHEN m.metric_code = 'EWS_SCORE' THEN f.metric_value END) AS EWS_Composite_Score,
+                COUNT(DISTINCT CASE WHEN m.metric_code IN ('L3', 'L1', 'L4', 'F1', 'C6', 'S1', 'M1', 'K3') AND f.metric_value IS NOT NULL THEN m.metric_code END) AS Indicators_Available,
+                fin.Total_Assets,
+                fin.Total_Deposits,
+                fin.Uninsured_Deposits,
+                fin.Cash_Balances,
+                fin.AFS_Securities,
+                fin.HTM_Securities,
+                fin.HTM_Fair_Value,
+                fin.Risk_Weighted_Assets,
+                fin.Short_Term_Borrowings,
+                fin.FHLB_Advances
             FROM fact_risk_metrics f
             JOIN dim_bank b ON f.idrssd = b.idrssd
             JOIN dim_quarter q ON f.quarter_id = q.quarter_id
             JOIN dim_risk_metric m ON f.metric_id = m.metric_id
-            GROUP BY b.bank_id, b.bank_name, b.tier, b.tier_label, q.quarter_id, q.year, q.quarter_num, q.era;
+            LEFT JOIN (
+                SELECT
+                    ff.quarter_id,
+                    ff.idrssd,
+                    MAX(CASE WHEN dfm.metric_name = 'Total_Assets' THEN ff.metric_value END) AS Total_Assets,
+                    MAX(CASE WHEN dfm.metric_name = 'Total_Deposits' THEN ff.metric_value END) AS Total_Deposits,
+                    MAX(CASE WHEN dfm.metric_name = 'Uninsured_Deposits' THEN ff.metric_value END) AS Uninsured_Deposits,
+                    MAX(CASE WHEN dfm.metric_name = 'Cash_Balances' THEN ff.metric_value END) AS Cash_Balances,
+                    MAX(CASE WHEN dfm.metric_name = 'AFS_Securities' THEN ff.metric_value END) AS AFS_Securities,
+                    MAX(CASE WHEN dfm.metric_name = 'HTM_Securities' THEN ff.metric_value END) AS HTM_Securities,
+                    MAX(CASE WHEN dfm.metric_name = 'HTM_Fair_Value' THEN ff.metric_value END) AS HTM_Fair_Value,
+                    MAX(CASE WHEN dfm.metric_name = 'Risk_Weighted_Assets' THEN ff.metric_value END) AS Risk_Weighted_Assets,
+                    MAX(CASE WHEN dfm.metric_name = 'Short_Term_Borrowings' THEN ff.metric_value END) AS Short_Term_Borrowings,
+                    MAX(CASE WHEN dfm.metric_name = 'FHLB_Advances' THEN ff.metric_value END) AS FHLB_Advances
+                FROM fact_financials ff
+                JOIN dim_financial_metric dfm ON ff.metric_id = dfm.metric_id
+                WHERE dfm.metric_name IN (
+                    'Total_Assets', 'Total_Deposits', 'Uninsured_Deposits',
+                    'Cash_Balances', 'AFS_Securities', 'HTM_Securities',
+                    'HTM_Fair_Value', 'Risk_Weighted_Assets',
+                    'Short_Term_Borrowings', 'FHLB_Advances'
+                )
+                GROUP BY ff.quarter_id, ff.idrssd
+            ) fin ON f.quarter_id = fin.quarter_id AND f.idrssd = fin.idrssd
+            GROUP BY
+                b.bank_id, b.bank_name, b.tier, b.tier_label, q.quarter_id, q.year, q.quarter_num, q.era,
+                fin.Total_Assets, fin.Total_Deposits, fin.Uninsured_Deposits, fin.Cash_Balances,
+                fin.AFS_Securities, fin.HTM_Securities, fin.HTM_Fair_Value, fin.Risk_Weighted_Assets,
+                fin.Short_Term_Borrowings, fin.FHLB_Advances;
         """)
 
         # View 4: vw_powerbi_market_daily

@@ -374,6 +374,105 @@ table 'financial_risk_ews_db vw_powerbi_bank_risk_wide'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Indicators_Available
+		dataType: int64
+		formatString: 0
+		lineageTag: 22a10001-0001-4000-8000-000000000001
+		summarizeBy: sum
+		sourceColumn: Indicators_Available
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Assets
+		dataType: double
+		formatString: $#,0
+		lineageTag: 22a10001-0001-4000-8000-000000000002
+		summarizeBy: sum
+		sourceColumn: Total_Assets
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Deposits
+		dataType: double
+		formatString: $#,0
+		lineageTag: 22a10001-0001-4000-8000-000000000003
+		summarizeBy: sum
+		sourceColumn: Total_Deposits
+
+		annotation SummarizationSetBy = Automatic
+
+	column Uninsured_Deposits
+		dataType: double
+		formatString: $#,0
+		lineageTag: 22a10001-0001-4000-8000-000000000004
+		summarizeBy: sum
+		sourceColumn: Uninsured_Deposits
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cash_Balances
+		dataType: double
+		formatString: $#,0
+		lineageTag: 22a10001-0001-4000-8000-000000000005
+		summarizeBy: sum
+		sourceColumn: Cash_Balances
+
+		annotation SummarizationSetBy = Automatic
+
+	column AFS_Securities
+		dataType: double
+		formatString: $#,0
+		lineageTag: 22a10001-0001-4000-8000-000000000006
+		summarizeBy: sum
+		sourceColumn: AFS_Securities
+
+		annotation SummarizationSetBy = Automatic
+
+	column HTM_Securities
+		dataType: double
+		formatString: $#,0
+		lineageTag: 22a10001-0001-4000-8000-000000000007
+		summarizeBy: sum
+		sourceColumn: HTM_Securities
+
+		annotation SummarizationSetBy = Automatic
+
+	column HTM_Fair_Value
+		dataType: double
+		formatString: $#,0
+		lineageTag: 22a10001-0001-4000-8000-000000000008
+		summarizeBy: sum
+		sourceColumn: HTM_Fair_Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Risk_Weighted_Assets
+		dataType: double
+		formatString: $#,0
+		lineageTag: 22a10001-0001-4000-8000-000000000009
+		summarizeBy: sum
+		sourceColumn: Risk_Weighted_Assets
+
+		annotation SummarizationSetBy = Automatic
+
+	column Short_Term_Borrowings
+		dataType: double
+		formatString: $#,0
+		lineageTag: 22a10001-0001-4000-8000-000000000010
+		summarizeBy: sum
+		sourceColumn: Short_Term_Borrowings
+
+		annotation SummarizationSetBy = Automatic
+
+	column FHLB_Advances
+		dataType: double
+		formatString: $#,0
+		lineageTag: 22a10001-0001-4000-8000-000000000011
+		summarizeBy: sum
+		sourceColumn: FHLB_Advances
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'financial_risk_ews_db vw_powerbi_bank_risk_wide' = m
 		mode: import
 		source =

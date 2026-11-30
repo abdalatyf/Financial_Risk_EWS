@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Message: The composite signal moves earlier than the traditional C1 + P1 baseline.",
+                    "value": "Message: Backtest confirms 4/4 casualties flagged ahead of collapse (0.0% control false alarms across 11 Healthy/G-SIB peers).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",

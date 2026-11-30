@@ -99,12 +99,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI_Loan_Amount_Latest"
+                  "Property": "KPI_Total_Assets_Latest"
                 }
               },
-              "queryRef": "_Measures.KPI_Loan_Amount_Latest",
-              "nativeQueryRef": "Loan Book Size",
-              "displayName": "Loan Book Size"
+              "queryRef": "_Measures.KPI_Total_Assets_Latest",
+              "nativeQueryRef": "Total Assets ($K)",
+              "displayName": "Total Assets ($K)"
             }
           ]
         }
@@ -853,7 +853,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'X = L1 uninsured ratio · Y = L3 fragility ratio · size = loan book · shaded = High-risk zone'"
+                  "Value": "'X = L1 uninsured ratio · Y = L3 fragility ratio · size = total assets · shaded = High-risk zone'"
                 }
               }
             },

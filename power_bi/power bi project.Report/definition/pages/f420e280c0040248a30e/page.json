@@ -54,5 +54,22 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "e0800000000000000006",
+      "target": "e0800000000000000022",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e0800000000000000006",
+      "target": "e0800000000000000023",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e0800000000000000006",
+      "target": "e0800000000000000024",
+      "type": "NoFilter"
+    }
+  ]
 }
