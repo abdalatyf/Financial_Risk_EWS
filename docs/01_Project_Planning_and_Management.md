@@ -65,7 +65,7 @@ flowchart TD
         direction TB
         C1["Python Risk Calculation Engine (06)"]
         C2["MySQL Analytical Views (SQL)"]
-        C3["8-Page Power BI Executive Dashboard"]
+        C3["9-Page Power BI Executive Dashboard"]
     end
 
     subgraph P4["Phase 4: QA, Backtest & Defense (Nov 25 - Dec 04)"]
@@ -85,9 +85,9 @@ flowchart TD
 | Milestone | Official Deadline | Core Deliverables | Status |
 | :--- | :--- | :--- | :--- |
 | **Milestone 1** | **16 Oct 2026** | Project Proposal, Plan, Team Roles, Literature Review, Requirements Gathering | **Completed / Submitted** |
-| **Milestone 2** | **06 Nov 2026** | System Analysis & Design (ERD, DFD, Architecture, Figma UI/UX, Tech Stack) | **In Progress** |
-| **Milestone 3** | **30 Nov 2026** | Implementation (ETL Pipeline, Python Risk Engine, MySQL Loader, Power BI) | **Scheduled** |
-| **Milestone 4** | **04 Dec 2026** | QA Test Plan, Backtest Validation, User Manual, Final PPT, Video Demonstration | **Scheduled** |
+| **Milestone 2** | **06 Nov 2026** | System Analysis & Design (ERD, DFD, Architecture, Figma UI/UX, Tech Stack) | **Completed / Submitted** |
+| **Milestone 3** | **30 Nov 2026** | Implementation (ETL Pipeline, Python Risk Engine, MySQL Loader, Power BI) | **Completed / Submitted** |
+| **Milestone 4** | **04 Dec 2026** | QA Test Plan, Backtest Validation, User Manual, Final PPT & Defense | **In Final Review** |
 
 
 ---
@@ -98,12 +98,12 @@ The project operates under a professional Agile structure dividing responsibilit
 
 | Team Member Name | Student ID | Contact Details | Assigned Role & Core Deliverables |
 | :--- | :---: | :--- | :--- |
-| **Abdalatyf Ahmed Ibrahim** | *[Group Leader]* | `BNS5_DAT3_S1` | **Team Leader, Lead Data Architect & Lead QA Auditor** <br> Overall project architecture, GitHub repo ownership, MySQL Star Schema design, Python ETL & Analytics engine (`01b`–`06`), automated QA test suites (`tests/test_*.py`), QA compliance reports, code reviews, DevOps automation, final technical deliverable compilation. |
-| **Hazem Taha Hosny Taha** <br> *(حازم طه حسني طه)* | **21154651** | `hazemhany114@gmail.com` <br> `01008035084` | **Financial Lead 1 (Risk & Quantitative Analytics)** <br> Mathematical formulation of 32 risk metrics, regulatory capital adjustments (AOCI & HTM), warning thresholds (🟢/🟡/🔴), and Composite EWS score weighting. |
+| **Abdalatyf Ahmed Ibrahim** | **21169162** | `abdalatyfahmed@gmail.com` <br> `BNS5_DAT3_S1` | **Team Leader, Lead Data Architect & Lead QA Auditor** <br> Overall project architecture, GitHub repo ownership, MySQL Star Schema design, Python ETL & Analytics engine (`01b`–`06`), automated QA test suites (`tests/test_*.py`), QA compliance reports, code reviews, DevOps automation, final technical deliverable compilation. |
+| **Hazem Taha Hosny Taha** <br> *(حازم طه حسني طه)* | **21154651** | `hazemhany114@gmail.com` <br> `01008035084` | **Financial Lead 1 (Risk & Quantitative Analytics)** <br> Mathematical formulation of 32 risk metrics, regulatory capital adjustments (AOCI & HTM), warning thresholds (🟢/🟡/🟠/🔴), and Composite EWS score weighting. |
 | **Mohamed Lotfy Makram Abdelkader** <br> *(محمد لطفي مكرم عبد القادر)* | **21080880** | `ml9395334@gmail.com` <br> `01110754480` | **Lead UI/UX Designer & Storyboard Strategist** <br> Macroeconomic research & crisis chronology, Figma executive design system, UI/UX wireframes, visual style guides, narrative storyboard, and final defense presentation design. |
-| **Mohamed Kamel Farouk Kamel** <br> *(محمد كامل فاروق كامل)* | **21035035** | `mohamedkamelfarouk22@gmail.com` <br> `01270144188` | **Power BI Developer (Core Executive Risk Pages 1–4)** <br> Power BI data model connectivity to MySQL, DAX calculation engine, execution of Core Risk Views (Executive Heatmap, Run Risk Scatter, Rate Shock, Hidden Solvency). |
-| **Omar Mohamed Abdulwahab Mohamed** <br> *(عمر محمد عبد الوهاب محمد)* | **21172370** | `Omarlabib555@gmail.com` <br> `01212520727` | **Power BI Developer & Visual Analytics** <br> Power BI visual design, KPI cards and DAX measures implementation, analytical view integration, confusion matrix & lead time visual reporting, dashboard interactivity. |
-| **Ibrahim Mosleh Ibrahim Ahmed** <br> *(إبراهيم مصلح إبراهيم أحمد)* | **21167200** | `ibrahimmosleh686@gmail.com` <br> `01207327126` | **Power BI Developer (Portfolio & Deep Dives Pages 5–9)** <br> Development of Loan & Liquidity Deep-Dive views, Single-Bank Drill-Down (Page 9), interactive tooltips, cross-filtering bookmarks, and UI component styling from Figma. |
+| **Mohamed Kamel Farouk Kamel** <br> *(محمد كامل فاروق كامل)* | **21035035** | `mohamedkamelfarouk22@gmail.com` <br> `01270144188` | **Power BI Developer (Investment Portfolio, Capital & Deep Dive: Screens 03, 04, 09)** <br> Price shocks, HTM/AFS bond portfolio & rate hikes (`Screen 03: Securities & Rate Shock`), CET1/Tier 1 vs. Adjusted C6 Dumbbell chart (`Screen 04: Capital Adequacy`), and Single-Bank Deep Dive with 16 KPIs (`Screen 09: Bank Deep Dive`) on branch `feature/mohamed-kamel`. |
+| **Omar Mohamed Abdulwahab Mohamed** <br> *(عمر محمد عبد الوهاب محمد)* | **21172370** | `Omarlabib555@gmail.com` <br> `01212520727` | **Power BI Developer (Profitability, Credit & Market Signals: Screens 05, 06, 07)** <br> Earnings efficiency (`Screen 05: Profitability`: ROA, ROE, NII Growth, NII/Assets), sector/CRE concentration & HHI (`Screen 06: CRE & Loan Concentration`), and stock drawdown, 60-day volatility & Fed rate changes (`Screen 07: Market & Macro Signals`) on branch `feature/omar`. |
+| **Ibrahim Mosleh Ibrahim Ahmed** <br> *(إبراهيم مصلح إبراهيم أحمد)* | **21167200** | `ibrahimmosleh686@gmail.com` <br> `01207327126` | **Power BI Developer (Risk Governance, Funding & Composite Model: Screens 01, 02, 08)** <br> Systemic 20-bank × 60-quarter Command Center (`Screen 01: Executive Command Center`), Funding Vulnerability Scatter Map & wholesale reliance (`Screen 02: Funding & Run Risk`), and Composite EWS vs. Traditional Baseline & Casualty Backtest (`Screen 08: Composite Model`) on branch `feature/ibrahim-mosleh`. |
 
 
 ---

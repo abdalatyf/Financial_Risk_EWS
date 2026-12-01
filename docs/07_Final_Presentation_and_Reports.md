@@ -11,42 +11,39 @@
 
 ### 7.1 User Manual (Operational Guide)
 
-The **Financial Risk Early Warning System (EWS)** executive interface is delivered through Microsoft Power BI Desktop, connected natively to the local MySQL relational data warehouse (`Financial_Risk_EWS_db`).
+The **Financial Risk Early Warning System (EWS)** executive interface is delivered through a unified **9-page Microsoft Power BI PBIR report** (`1920 × 1080` dark theme) connected to the local MySQL relational data warehouse (`Financial_Risk_EWS_db`).
 
 #### 1. System Navigation & Global Controls
-Every dashboard canvas contains standardized global filters along the top header:
-* **Cohort Tier Slicer:** Filter the view by risk group:
-  * *Tier 1:* Crisis Casualties (SVB, SBNY, FRC, SI)
-  * *Tier 2:* High-Stress Regional Survivors (PACW, WAL, CMA, ZION, NYCB)
-  * *Tier 3:* Diversified Regional Peers (KEY, FITB, MTB, HBAN, CFG, RF)
-  * *Tier 4:* Mega G-SIBs (JPM, BAC, WFC, PNC, USB)
-* **Macroeconomic Era Slicer:** Slice the 15-year timeline by historical monetary regimes:
-  * *Great Financial Crisis (GFC):* 2008 – 2009
-  * *Zero Interest Rate Policy (ZIRP):* 2010 – 2015
-  * *Policy Normalization:* 2016 – 2019
-  * *COVID-19 Inflow Surge:* 2020 – 2021
-  * *Fed Rate Shock:* 2022 – 2023
-* **Quarterly Timeline Slider:** Select any individual quarter or temporal range between Q1 2008 and Q4 2022.
+Every dashboard page features a synchronized left control sidebar (`#0F1D2C`) and top-right page navigation strip (`← / HOME / →`):
+* **Group Slicer:** Filter across the 4 institution tiers sorted `1 → 4`:
+  * *Tier 1:* Crisis Casualties (`SVB`, `SBNY`, `FRC`, `SI`)
+  * *Tier 2:* High-Stress Survivors (`PACW`, `WAL`, `CMA`, `ZION`, `NYCB`)
+  * *Tier 3:* Regional Peers (`KEY`, `FITB`, `MTB`, `HBAN`, `CFG`, `RF`)
+  * *Tier 4:* Mega G-SIBs (`JPM`, `BAC`, `WFC`, `PNC`, `USB`)
+* **Macro Era Slicer:** Slice chronologically (`era_order`) across 5 monetary regimes (`GFC (2008-2009)`, `ZIRP & Recovery (2010-2015)`, `Rate Normalization (2016-2019)`, `COVID Deposit Surge (2020-2021)`, `Inflation & Rate Shock (2022)`).
+* **Bank Selector & Quarter Range Slicers:** Filter any bank or quarter between `2008-Q1` and `2022-Q4`. Snapshot KPI cards automatically resolve the latest quarter inside the active selection without showing `--` blanks.
 
-#### 2. Interpreting Early Warning Indicators
-Bank examiners and risk analysts should interpret key metrics according to the following regulatory benchmarks:
+#### 2. Screen Guide & Interpreting Early Warning Indicators
+* **Screens 01, 02, 08** *(Ibrahim Mosleh)*:
+  * **Screen 01 (`Executive Command Center`):** Tracks size-weighted Composite EWS Score, Critical RED Banks (`>= 80`), Total Uninsured Exposure (`$4,023.7B` in `2022-Q4`), Aggregate HTM Losses (`$228.5B`), and the 20-bank **Threat Matrix**.
+  * **Screen 02 (`Funding & Run Risk`):** Cross-tabulates `L1` Uninsured Share vs. `L3` Liquidity Fragility Ratio scaled by `Total Assets` with a dashed `60%` High-Risk Zone shaded region and `1.0x` run-insolvency threshold, alongside wholesale/FHLB reliance and deposit velocity (`L4`, `L5`).
+  * **Screen 08 (`Composite Model & Backtest`):** Compares `EWS_Composite_Score` against `Traditional Baseline (C1 + P1)`, reports **0.0% Control False Alarm Rate** across Regional Peers & Mega G-SIBs, and presents the **Backtest Lead-Time Validation** table (`dim_failure`, isolated from the Bank slicer via `NoFilter`).
+* **Screens 03, 04, 09** *(Mohamed Kamel)*:
+  * **Screen 03 (`Securities & Rate Shock`):** Quantifies HTM bond lock-in (`S1`), unrealized HTM/AFS losses (`S2`, `S3`, `S5`), and capital erosion (`C4`, `C5`).
+  * **Screen 04 (`Capital Adequacy`):** Benchmarks reported `C1 CET1` / `C2 Tier 1` against mark-to-market `C6` Adjusted Tier 1 capital with PCA `6.0%` and `6.5%` thresholds.
+  * **Screen 09 (`Bank Deep Dive`):** Unlocked interactive forensic profile with a clickable Bank Selector table (`bank_name`, `ticker`, `idrssd`, `tier_label`), EWS Alert Badge, and 16 synchronized KPI cards.
+* **Screens 05, 06, 07** *(Omar Mohamed)*:
+  * **Screen 05 (`Profitability`):** Annualized ROA (`P1`), ROE (`P2`), NII Growth (`P3`), and NII/Assets (`P4`).
+  * **Screen 06 (`CRE & Loan Concentration`):** 16-sector RC-C loan breakdown, CRE Share (`K3`), C&I Share (`K2`), and Loan HHI (`K4`).
+  * **Screen 07 (`Market & Macro Signals`):** 52-week stock drawdown (`M1`), 60-day volatility (`M2`), and YoY Fed Funds rate shifts (`M3`, pp).
 
-| Metric Name | Calculation Formula | Safe Zone (🟢) | Elevated Warning (🟡) | Critical Danger (🔴) |
-| :--- | :--- | :---: | :---: | :---: |
-| **Liquidity Fragility Ratio** | $\frac{\text{Uninsured Deposits}}{\text{Cash} + \text{AFS Securities (Market Value)}}$ | $< 0.60$ | $0.60 - 1.00$ | $> 1.00$ *(Mathematical Insolvency under Run)* |
-| **Capital Illusion Gap** | $\text{Reported Tier 1} - \text{Full Adjusted Tier 1}$ | $< 2.0\%$ | $2.0\% - 5.0\%$ | $> 5.0\%$ *(Significant Unrealized Losses Masked)* |
-| **HTM Concentration Share** | $\frac{\text{Held-to-Maturity Securities}}{\text{Total Assets}}$ | $< 15\%$ | $15\% - 30\%$ | $> 30\%$ *(High Duration Lock-in)* |
-| **Uninsured Deposit Share** | $\frac{\text{Uninsured Deposits}}{\text{Total Deposits}}$ | $< 50\%$ | $50\% - 70\%$ | $> 70\%$ *(Extreme Flight Sensitivity)* |
-| **Wholesale Reliance Ratio** | $\frac{\text{Short-Term Borrowings} + \text{FHLB Advances}}{\text{Total Liabilities}}$ | $< 5\%$ | $5\% - 12\%$ | $> 12\%$ *(Emergency Funding Dependence)* |
-| **Composite EWS Score** | Weighted Multi-Pillar Index (0 to 100) | $< 60$ | $60 - 80$ | $\ge 80$ *(Imminent Supervisory Action Required)* |
-
-#### 3. Drill-Through Protocol (Page 9: Single-Bank Deep-Dive)
-* **How to Drill:** Right-click on any bank data point in the Page 1 Heatmap or Page 2 Scatter Plot, select **Drill-Through**, and click **Single-Bank Deep-Dive**.
-* **Detailed Tabs:** The deep-dive screen exposes 4 diagnostic tabs:
-  1. *Balance Sheet Composition:* Historical asset and liability trends.
-  2. *Interest Rate Sensitivity:* Duration shock simulation on HTM bond valuation.
-  3. *Deposit Flight Simulation:* Step-wise liquidity depletion curves under 10% to 50% deposit withdrawal runs.
-  4. *Peer Quartile Ranking:* Bank percentile rank benchmarked against Tier 2 and Tier 3 peers.
+| Metric Name | Calculation Formula | Safe (<45) | Watchlist (45–59.9) | High Stress (60–79.9) | Critical (>=80 / Insolvency) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Composite EWS Score** | 50% Multi-Pillar + 50% Acute Stress + Fatal Boost | $< 45.0$ | $45.0 - 59.9$ | $60.0 - 79.9$ | $\ge 80.0$ *(Imminent Action)* |
+| **Liquidity Fragility Ratio (`L3`)** | Consolidated Uninsured Deposits ÷ `(Cash + AFS)` | $< 0.60\text{x}$ | $0.60\text{x} - 1.00\text{x}$ | $1.00\text{x} - 2.50\text{x}$ | $> 1.00\text{x}$ *(Insolvent on Run)* |
+| **Adjusted Tier 1 (`C6`)** | `(Tier 1 Capital - HTM Loss)` ÷ RWA | $> 10.0\%$ | $8.0\% - 10.0\%$ | $6.0\% - 8.0\%$ | $< 6.0\%$ *(PCA Undercapitalized)* |
+| **HTM Concentration (`S1`)** | HTM Securities ÷ Total Assets | $< 15\%$ | $15\% - 25\%$ | $25\% - 35\%$ | $> 35\%$ *(Severe Duration Lock-in)* |
+| **Uninsured Share (`L1`)** | `(Domestic Uninsured + Foreign)` ÷ Total Deposits | $< 40\%$ | $40\% - 60\%$ | $60\% - 75\%$ | $> 75\%$ *(Extreme Flight Sensitivity)* |
 
 ---
 
@@ -88,45 +85,26 @@ The warehouse tracks 22 fundamental financial metrics per bank-quarter extracted
 
 ---
 
-### 7.3 Project Presentation (PPT / Defense Structure)
+### 7.3 Project Presentation (15-Minute Defense Blueprint)
 
-The final 15-minute DEPI defense presentation is structured into 12 high-impact slides following executive storytelling methodology:
+The final **15-minute DEPI defense presentation** (built in the official DEPI PowerPoint template) is structured across 9 focused slides with clear speaker ownership:
 
-```
-Defense Presentation Slide Deck (15 Minutes):
-├── Slide 01: Title & Team Introduction (DEPI Round 5, Group BNS5_DAT3_S1)
-├── Slide 02: Executive Problem Statement (Why Traditional Ratios Failed in March 2023)
-├── Slide 03: The Diamond-Dybvig Theoretical Framework & 2023 Barr Report
-├── Slide 04: Project Methodology & Reproducible 5-Stage Data Pipeline Architecture
-├── Slide 05: Enterprise MySQL Star Schema & Dimensional Design
-├── Slide 06: Forensic Breakthrough 1: The Liquidity Fragility Ratio (> 1.0 Insolvency)
-├── Slide 07: Forensic Breakthrough 2: The Capital Illusion Gap (AOCI Opt-Out Deception)
-├── Slide 08: 20-Bank Panel Comparative Heatmap (SVB vs. Survivors vs. Mega Banks)
-├── Slide 09: Empirical Model Backtest Results (Lead Time & Confusion Matrix)
-├── Slide 10: Live Power BI Dashboard Suite Demonstration (Pages 1–4, 9)
-├── Slide 11: Regulatory Policy Recommendations (AOCI Elimination, Dynamic Stress Tests)
-└── Slide 12: Conclusion, Technical Verification & Panel Q&A Defense
-```
+| Slide | Time | Presenter | Focus & Key Evidence |
+| :-: | :-: | :--- | :--- |
+| **01. Title & Team** | 0:30 | Abdalatyf | *Financial Risk EWS* (DEPI Round 5 — Group `BNS5_DAT3_S1`), all 6 team members, and GitHub link. |
+| **02. Problem Statement** | 1:30 | Hazem | March 2023 casualties (`SVB`, `SBNY`, `SI`, `FRC`) vs. why traditional `CET1 + ROA` stayed green before failure. |
+| **03. Dual-Sided Risk Thesis** | 1:30 | Hazem | Liability side (`L1` 94.4% uninsured deposits at SVB) × Asset side (`S1` 43.7% HTM lock-in + unrealized losses) → `L3` Fragility (`4.30x` SVB, `15.66x` FRC). |
+| **04. Data & Star Schema** | 2:00 | Abdalatyf | 20 banks × 60 quarters (`2008–2022`), FFIEC Call Reports + Yahoo Finance + FRED, Python ETL → MySQL Star Schema (`vw_powerbi_bank_risk_wide` `1,190` rows, `dim_failure`) → Power BI PBIR (`1920 × 1080`). |
+| **05. Quantitative EWS Engine** | 2:00 | Hazem | 32 risk ratios, 4-tier EWS scale (`<45 / 45–59.9 / 60–79.9 / >=80`), `acute_stress` & `fatal_boost` transparency, and size-weighted system ratios. |
+| **06. Live Dashboards (01–07, 09)** | 3:30 | Ibrahim, M. Kamel, Omar | **Screens 01 & 02** (`$4,023.7B` uninsured, `$228.5B` HTM loss, Threat Matrix & Vulnerability Scatter); **Screens 03, 04, 09** (HTM shock, Capital Dumbbell & unlocked Bank Deep Dive); **Screens 05–07** (Profitability, CRE/HHI & Market Signals). |
+| **07. Empirical Backtest (Screen 08)** | 2:00 | Ibrahim / Omar | **4/4 casualties flagged RED ahead of collapse** (`SVB` `2022-Q3` 2-qtr lead, `SI` `2022-Q4`, `SBNY` `2017-Q4`, `FRC` `2013-Q1`) with **0.0% False Alarm Rate** across all 11 Regional Peers & Mega G-SIBs. |
+| **08. Testing & Governance** | 1:00 | Abdalatyf | `31/31` automated Python/MySQL tests, `210` verified PBIR visuals (`0` overlaps, `152` verified bindings), strict Git feature branching & FDIC/FRED citations. |
+| **09. Policy Takeaways & Q&A** | 1:00 | All | AOCI opt-out elimination, continuous call-report liquidity stress monitoring, and live panel Q&A. |
 
 #### Anticipated Panel Questions & Prepared Defense Answers
 * **Q1: Why did you stop the quarterly financial panel at Q4 2022 rather than March 2023?**
-  * *Defense:* To mathematically prove **predictive early warning power** and completely eliminate **hindsight bias**. If our model signals SVB and Signature Bank as Critical/Red in Q2–Q4 2022 using only data available *prior* to the collapse, we prove the disaster was foreseeable months before the actual run.
+  * *Defense:* To mathematically prove **predictive early warning power** and completely eliminate **hindsight bias**. Because our model signals `SVB` as Critical/RED in `2022-Q3` (2 quarters early) and flags all 4 casualties by `2022-Q4` using only pre-collapse filings, we prove the crisis was detectable months before the March 2023 run.
 * **Q2: Why not use a Machine Learning black-box model (e.g. Random Forest or XGBoost)?**
-  * *Defense:* In regulatory bank supervision and financial litigation, models must be fully **explainable and audit-proof**. Regulators cannot issue formal cease-and-desist orders or enforce capital infusions based on uninterpretable neural network weights. Our econometric framework relies on mathematically transparent accounting identities that directly trace to audited Call Report filings.
+  * *Defense:* In regulatory bank supervision and financial litigation, models must be fully **explainable and audit-proof**. Regulators cannot enforce capital actions based on opaque weights. Our scoring model relies on transparent accounting ratios traced directly to FFIEC MDRM Call Report lines.
 * **Q3: How do you justify modifying regulatory Tier 1 capital when banks had an official AOCI opt-out?**
-  * *Defense:* The regulatory opt-out was an accounting concession, not an economic reality. When depositors demand immediate liquidity, HTM bonds cannot be held to maturity—they must be liquidated at fair market value. Subtracting unrealized paper losses reveals true economic insolvency.
-
----
-
-### 7.4 Video Demonstration Plan
-
-The optional video submission is planned as a concise **5-minute technical demonstration** divided into four clear segments:
-
-* **Segment 1: Code Portability & Setup Automation (0:00 - 1:15)**
-  * *Screen Action:* Execute `setup_and_run.bat` in a clean terminal. Show virtual environment creation, pip package installation, automated ETL pipeline execution, and the 20-test QA suite passing in 0.5 seconds.
-* **Segment 2: Database Schema & Relational Integrity (1:15 - 2:15)**
-  * *Screen Action:* Open MySQL Workbench / CLI. Query `Financial_Risk_EWS_db`. Show the 9 Star Schema tables, demonstrate foreign key integrity, and execute an analytical SQL view showing SVB's deteriorating liquidity ratio.
-* **Segment 3: Power BI Executive Dashboard Walkthrough (2:15 - 4:15)**
-  * *Screen Action:* Navigate through Core Pages 1 to 4 in Power BI Desktop. Demonstrate slicer interactivity across the 4 bank tiers and 5 macroeconomic eras. Zoom into SVB and First Republic in the Run Risk Scatter plot. Right-click to trigger the single-bank drill-down.
-* **Segment 4: Conclusion & Policy Summary (4:15 - 5:00)**
-  * *Screen Action:* Display the final backtest confusion matrix table, summarizing that the EWS achieved a 2-quarter warning lead time on all 4 crisis casualties.
+  * *Defense:* The regulatory opt-out was an accounting concession, not economic solvency. During a deposit run (`L3 > 1.0x`), HTM bonds cannot be held to maturity—they must be sold at fair market value, wiping out capital (`SVB C6 = 1.65%`).

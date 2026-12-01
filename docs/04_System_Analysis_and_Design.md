@@ -388,33 +388,31 @@ classDiagram
 
 ### 4.4 UI/UX Design & Prototyping
 
-#### 1. Figma Wireframes & Screen Architecture
-The executive dashboard suite was designed in **Figma** adhering to executive corporate reporting standards. The suite comprises 8 core narrative pages and 1 detailed drill-down interface:
+#### 1. 9-Screen Executive Dashboard Architecture & Team Allocation
+The dashboard suite is implemented as a unified **9-page Power BI PBIR report** (`1920 × 1080` native dark theme) divided across the three BI developers:
 
-1. **Page 1: Systemic Early Warning Heatmap** — Executive bird's-eye view tracking all 20 banks across 60 quarters, color-coded by the 0–100 Composite EWS Score.
-2. **Page 2: Bank Run Vulnerability Matrix** — Scatter plot cross-tabulating the **Liquidity Fragility Ratio** against the **Uninsured Deposit Share**, exposing the 4 casualties in the upper-right danger quadrant.
-3. **Page 3: Rate Shock & Duration Impact** — Interactive dual-axis visual correlating Federal Reserve rate hikes against the devaluation of HTM bond portfolios.
-4. **Page 4: Capital Illusion Gap (AOCI Opt-Out)** — Waterfall and variance charts illustrating the 13% divergence between reported regulatory Tier 1 capital and market-adjusted economic capital.
-5. **Page 5: Loan Portfolio Concentration & CRE Exposure** — Decomposition of the 16 loan sectors with an interactive Herfindahl-Hirschman Index (HHI) gauge.
-6. **Page 6: Wholesale Funding & Borrowing Velocity** — Line charts tracking emergency FHLB advance spikes that masked deposit runoff in late 2022.
-7. **Page 7: Earnings Quality & NIM Compression** — Analysis of True Quarterly Net Income, Yield on Earning Assets, and Cost of Funds.
-8. **Page 8: Market Sentiment & Delisting Contagion** — Correlation between daily stock drawdowns, market cap evaporation, and regulatory intervention dates.
-9. **Page 9: Single-Bank Deep-Dive Drill-Down** — Comprehensive multi-tab profile enabling examiners to inspect any single bank across all 31 metrics with historical peer quartile bands.
+1. **Screen 01: Executive Command Center & Systemic Risk Overview** *(Ibrahim Mosleh — `feature/ibrahim-mosleh`)* — Composite EWS Score, Critical RED Banks (`>= 80`), Total Uninsured Exposure (`$B`), Aggregate HTM Losses (`$B`), and the 20-bank Threat Matrix color-coded across the 4-tier EWS scale.
+2. **Screen 02: Funding & Run Risk** *(Ibrahim Mosleh — `feature/ibrahim-mosleh`)* — **Funding Vulnerability Map** scatter plot (`X = L1`, `Y = L3`, `Size = Total Assets`, dashed `60%` High-Risk Zone shading and `1.0x` threshold), wholesale/FHLB reliance, and deposit velocity (`L4`, `L5`).
+3. **Screen 03: Securities & Rate Shock** *(Mohamed Kamel — `feature/mohamed-kamel`)* — HTM concentration (`S1`), unrealized HTM/AFS losses (`S2`, `S3`, `S5`), and bond devaluation under Federal Reserve rate hikes.
+4. **Screen 04: Capital Adequacy** *(Mohamed Kamel — `feature/mohamed-kamel`)* — Reported regulatory CET1 (`C1`) and Tier 1 (`C2`) ratios compared against mark-to-market Adjusted Tier 1 capital (`C6`) in a Dumbbell comparison chart with PCA `6.0%` / `6.5%` thresholds.
+5. **Screen 05: Profitability** *(Omar Mohamed — `feature/omar`)* — Annualized ROA (`P1`), ROE (`P2`), NII Growth (`P3`), and NII to Assets (`P4`) across chronological quarters.
+6. **Screen 06: CRE & Loan Concentration** *(Omar Mohamed — `feature/omar`)* — 16-sector RC-C loan composition (`100%` stacked bar), Commercial Real Estate share (`K3`), C&I share (`K2`), and Loan HHI (`K4`).
+7. **Screen 07: Market & Macro Signals** *(Omar Mohamed — `feature/omar`)* — 52-week equity drawdown (`M1`), 60-day realized volatility (`M2`), and YoY Fed Funds rate shifts (`M3`, pp).
+8. **Screen 08: Composite Model & Backtest** *(Ibrahim Mosleh — `feature/ibrahim-mosleh`)* — EWS Composite Score vs. Traditional CAMELS Baseline (`C1 + P1`), Control & High-Stress False Alarm Rate KPI cards, and an isolated 4-casualty Backtest Lead-Time validation table (`dim_failure`).
+9. **Screen 09: Bank Deep Dive** *(Mohamed Kamel — `feature/mohamed-kamel`)* — Unlocked interactive institution forensic profile featuring the Bank Selector table, EWS status badge, and a 4×4 grid of 16 size-weighted & snapshot KPI cards.
 
-#### 2. UI/UX Guidelines & Design System
-* **Canvas Dimensions:** Standardized 16:9 widescreen format (`1920 × 1080 px`).
-* **Color Palette:**
-  * *Tier 1 (Crisis Casualties):* Crimson Red (`#D32F2F`)
-  * *Tier 2 (High-Stress Survivors):* Deep Amber (`#ED6C02`)
-  * *Tier 3 (Regional Peers):* Slate Navy (`#0288D1`)
-  * *Tier 4 (Mega G-SIBs):* Forest Green (`#2E7D32`)
-* **Alert States (4-Tier Supervisory Early Warning System):**
-  * 🟢 **Sound / Low Risk (GREEN):** Composite Score $< 45.0$ (`#2E7D32`)
-  * 🟡 **Watchlist / Moderate Risk (YELLOW):** Composite Score $45.0 - 59.9$ (`#FBC02D`)
-  * 🟠 **Elevated Concern / High Stress (AMBER):** Composite Score $60.0 - 79.9$ (`#ED6C02`)
-  * 🔴 **Critical Danger / Insolvency Risk (RED):** Composite Score $\ge 80.0$ (`#D32F2F`)
-* **Typography:** Segoe UI (Headers: 20pt Bold; KPI Callouts: 28pt Bold; Body: 11pt Regular).
-* **Accessibility & Citations:** High-contrast text compliance (WCAG AA), tooltips providing metric definitions, and mandatory source attribution footers on all canvas pages.
+#### 2. Semantic Model Enhancements & Sorting Architecture
+To guarantee mathematical rigor and zero implicit-aggregation distortion in Power BI:
+* **Extended Analytical View (`vw_powerbi_bank_risk_wide`):** `1,190` bank-quarter rows augmented via `LEFT JOIN` to `fact_financials` with `Indicators_Available` (`0–8`) and 10 underlying `$K` balance-sheet columns (`Total_Assets`, `Total_Deposits`, `Uninsured_Deposits`, `Cash_Balances`, `AFS_Securities`, `HTM_Securities`, `HTM_Fair_Value`, `Risk_Weighted_Assets`, `Short_Term_Borrowings`, `FHLB_Advances`).
+* **System-Wide Weighted DAX Measures (`_Measures`):** Multi-bank KPIs (`KPI_L1_Latest`, `KPI_L2_Latest`, `KPI_L3_Latest`, `KPI_F1_Latest`, `KPI_C1_Latest`, `KPI_C2_Latest`, `KPI_Total_Uninsured_Exposure_B`, `KPI_Aggregate_HTM_Losses_B`) compute numerator-over-denominator sums dynamically at each fact view's latest selected quarter (`MaxQ = MAX(<view>[quarter_id])`), preventing `2023-Q4` daily-market blanking.
+* **Chronological & Tier Sorting:** `dim_bank[tier_label]` sorts by `tier` (`1 → 4`); `dim_quarter` adds `quarter_index` (`RANKX` `1..60`) and `era_order` (`sortByColumn` for `era`, standardized at `'Inflation & Rate Shock (2022)'`).
+* **Backtest Validation Table (`dim_failure`):** Dedicated 4-casualty dimension (`SVB` `2023-03-10` idx `61`, `SBNY` `2023-03-12` idx `61`, `SI` `2023-03-08` idx `61`, `FRC` `2023-05-01` idx `62`) joined on `bank_id` and isolated from the Bank slicer (`NoFilter`) on Screen 08.
+
+#### 3. UI/UX Guidelines & Native PBIR Dark Design System
+* **Canvas & Schema:** Standardized `1920 × 1080 px` (`FitToPage`), native `#0B1620` dark canvas, `#0F1D2C` sidebar, `#12243A` card containers, `#24405F` borders (`visualContainer/2.14.0`, zero static PNG backgrounds).
+* **Synced Global Controls:** 4 Dropdown slicers (`Group`, `Macro era`, `Bank selector`, `Quarter range`) synced across all 9 pages (`Sync_Group`, `Sync_Era`, `Sync_Bank`, `Sync_Quarter`), paired with top-right `Prev / HOME / Next` `actionButton` navigation pills.
+* **Color System (Zero Conflict Design):** KPI card left accent bars use uniform Cyan (`#22D3EE`), reserving semantic colors strictly for **Bank Groups** (`#EF4444` Casualty, `#F59E0B` High-Stress Survivor, `#22D3EE` Regional Peer, `#A78BFA` Mega G-SIB) and the **4-Tier EWS Scale** (`<45.0` Green `#238823`, `45.0–59.9` Yellow `#FFFB00`, `60.0–79.9` Amber `#FFA600`, `≥80.0` Red `#E81123`).
+* **Typography & Citations:** **`Segoe UI`** applied uniformly across every visual container, with explicit regulatory formula subtitles and FDIC/FRED source footers on all 9 canvases.
 
 ---
 
@@ -484,8 +482,8 @@ flowchart TD
 
     subgraph PresentationComp["Presentation Component"]
         C11["Power BI DAX Measure Layer"]
-        C12["8-Page Dashboard Suite"]
-        C13["Single-Bank Drill-Down"]
+        C12["9-Page Standardized PBIR Dashboard"]
+        C13["Casualty Backtest & Bank Deep Dive"]
     end
 
     IngestionComp --> ProcessingComp
@@ -504,8 +502,9 @@ flowchart TD
 * **FRED Macroeconomic Series:** Effective Federal Funds Rate (`DFF`), daily continuous observations.
 
 #### 2. Testing & Validation Strategy
-* **Automated Unit Testing:** 20 test cases implemented in `tests/test_etl_qa.py` verifying code portability, row alignment (1,190 bank-quarters), balance sheet accounting identity, loan sector balancing, OHLC bounding, and MySQL table schema presence.
-* **Econometric Model Backtesting:** Empirical verification that the composite early warning index achieved $\ge 2$ quarters lead time on all Tier 1 failures with a false-positive rate $< 15\%$.
+* **Automated Unit & Analytics Testing:** **31 test cases** implemented across `tests/test_etl_qa.py` (22 ETL checks) and `tests/test_risk_metrics_qa.py` (9 analytics & SQL view checks) verifying code portability, row alignment (1,190 bank-quarters), accounting identity, loan sector balancing, OHLC bounding, and MySQL table/view integrity.
+* **PBIR Visual & Semantic QA:** Full schema, coordinate/overlap, font, and DAX measure verification across all 9 pages (`210` visuals, `152` verified model references, `0` overlaps).
+* **Econometric Model Backtesting:** Empirical verification on Page 08 (`dim_failure`) confirming 4/4 casualties flagged RED (`SVB` 2022-Q3, `SI` 2022-Q4, `SBNY` 2017-Q4, `FRC` 2013-Q1) with **0.0% false alarms** across all 11 Regional Peers and Mega G-SIBs over 2008–2022.
 
 #### 3. Deployment Strategy
 * **Automated Provisioning:** Standardized `setup_and_run.bat` creates a Python virtual environment (`.venv`), installs locked dependencies from `requirements.txt`, executes the 5-stage ETL pipeline, runs the 20-test QA suite, and loads the MySQL database in a single automated command.

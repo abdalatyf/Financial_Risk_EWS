@@ -82,6 +82,15 @@ If you wish to run the scripts manually, they must be executed in this order:
 3. `03_transform_market_data.py`: Normalizes stock prices, flags price basis, and prunes post-failure penny stock data.
 4. `04_extract_financials.py`: Calculates Core Financials (Capital Ratios, HTM/AFS values, Net Income, Uninsured Deposits).
 5. `05_load_to_mysql.py`: Connects to MySQL, generates the Snowflake Schema, and inserts all 80,000+ metrics.
+6. `src/analytics/06_calculate_risk_metrics.py`: Computes all 32 EWS risk measures & composite scores, loads `fact_risk_metrics`, and creates the 4 Power BI SQL views (`vw_powerbi_*`).
+
+---
+
+## 📊 Opening & Refreshing the Power BI Project
+1. Ensure MySQL Server (`Financial_Risk_EWS_db`) is running and populated (`setup_and_run.bat` + `06_calculate_risk_metrics.py`).
+2. Open `power_bi/power bi project.pbip` in **Power BI Desktop**.
+3. If prompted to authenticate to `localhost;Financial_Risk_EWS_db`, select **Database** (not Windows) in the left pane, enter your MySQL `MYSQL_USER` / `MYSQL_PASSWORD` from `.env`, and click **Connect**.
+4. Click **Refresh** on the Home ribbon to sync all 9 dashboard pages (`01–07, 09` and the Page 08 Casualty Backtest).
 
 ---
 *Created for the Digital Egypt Pioneers Initiative (DEPI).*

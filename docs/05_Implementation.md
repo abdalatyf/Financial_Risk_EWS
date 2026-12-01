@@ -61,25 +61,26 @@ The project development lifecycle is managed via Git and hosted publicly on GitH
 #### 1. Branching Strategy
 The team employs a modified **GitFlow** and **Feature Branching** workflow:
 * `main`: Protected production branch; only tested, certified code signed off by the Team Leader and QA Lead is merged here.
-* `develop`: Integration branch where data pipeline, risk calculation, and Power BI assets are staged.
-* `feature/*`: Dedicated task branches for individual team members:
-  * `feature/financial-measures` (Hazem Taha Hosny)
-  * `feature/figma-uiux` (Mohamed Lotfy Makram)
-  * `feature/powerbi-core-pages` (Mohamed Kamel Farouk)
-  * `feature/powerbi-analytics` (Omar Mohamed Abdulwahab)
-  * `feature/powerbi-drilldown` (Ibrahim Mosleh Ibrahim)
-  * `feature/qa-unit-tests` (Abdalatyf Ahmed Ibrahim)
+* `review/all-dashboards`: Integration & standardization branch unifying all 9 Power BI screens (`PBIR 2.14.0`) and semantic model upgrades before final merge.
+* `feature/*`: Dedicated developer branches following the team screen allocation and Conventional Commit prefixes:
+  * `feature/ibrahim-mosleh` (**Ibrahim Mosleh Ibrahim** — Screens **01, 02, 08**): `feat(pbi-page-1-2-8): implement Command Center, Funding Risk, and Composite model`
+  * `feature/mohamed-kamel` (**Mohamed Kamel Farouk** — Screens **03, 04, 09**): `feat(pbi-page-3-4-9): implement Securities Shock, Capital Adequacy, and Deep Dive`
+  * `feature/omar` (**Omar Mohamed Abdulwahab** — Screens **05, 06, 07**): `feat(pbi-page-5-6-7): implement Profitability, CRE Concentration, and Market Signals`
+  * `feature/financial-measures` (Hazem Taha Hosny) — Quantitative risk formulation & methodology review
+  * `feature/figma-uiux` (Mohamed Lotfy Makram) — UI/UX wireframes, color tokens & executive storyboard
+  * `feature/qa-unit-tests` (Abdalatyf Ahmed Ibrahim) — Automated ETL/analytics test suites (`tests/`) & semantic QA
 
 #### 2. Commit History & Documentation
 Every commit adheres to Conventional Commits standards:
-* `feat:` Introduction of new pipeline scripts or risk calculations.
-* `fix:` Algorithmic bug fixes (e.g. `%` stripping, IDRSSD deduplication, OHLC price bounds).
+* `feat(pbi-page-...):` Standardized Power BI dashboard commits scoped strictly by developer screen ownership.
+* `feat:` Introduction of new pipeline scripts, risk calculations, or semantic model views.
+* `fix:` Algorithmic or visual bug fixes (e.g. `%` stripping, weighted ratios, Latest-Quarter DAX fixes).
 * `docs:` Updates to official DEPI milestone documentation and architecture diagrams.
-* `test:` Addition and expansion of automated unit tests in `tests/test_etl_qa.py`.
+* `test:` Addition and expansion of automated unit tests across `tests/test_etl_qa.py` and `tests/test_risk_metrics_qa.py`.
 * `refactor:` Code improvements that do not alter output logic.
 
 #### 3. Continuous Integration & Quality Gate
-Before merging code into `main`, the test suite `python -m unittest tests/test_etl_qa.py` must execute with a 100% pass rate across all 20 test cases.
+Before merging code into `main`, the full automated test suite `python -m unittest discover -s tests` must execute with a 100% pass rate across all **31 test cases** alongside full PBIR visual/schema verification.
 
 ---
 
