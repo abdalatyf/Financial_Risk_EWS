@@ -389,7 +389,7 @@ classDiagram
 ### 4.4 UI/UX Design & Prototyping
 
 #### 1. 9-Screen Executive Dashboard Architecture & Team Allocation
-The dashboard suite is implemented as a unified **9-page Power BI PBIR report** (`1920 × 1080` native dark theme) divided across the three BI developers:
+The dashboard suite is implemented as a unified **9-page Power BI Desktop report** (`1920 × 1080` unified dark theme) divided across the three BI developers:
 
 1. **Screen 01: Executive Command Center & Systemic Risk Overview** *(Ibrahim Mosleh — `feature/ibrahim-mosleh`)* — Composite EWS Score, Critical RED Banks (`>= 80`), Total Uninsured Exposure (`$B`), Aggregate HTM Losses (`$B`), and the 20-bank Threat Matrix color-coded across the 4-tier EWS scale.
 2. **Screen 02: Funding & Run Risk** *(Ibrahim Mosleh — `feature/ibrahim-mosleh`)* — **Funding Vulnerability Map** scatter plot (`X = L1`, `Y = L3`, `Size = Total Assets`, dashed `60%` High-Risk Zone shading and `1.0x` threshold), wholesale/FHLB reliance, and deposit velocity (`L4`, `L5`).
@@ -408,8 +408,8 @@ To guarantee mathematical rigor and zero implicit-aggregation distortion in Powe
 * **Chronological & Tier Sorting:** `dim_bank[tier_label]` sorts by `tier` (`1 → 4`); `dim_quarter` adds `quarter_index` (`RANKX` `1..60`) and `era_order` (`sortByColumn` for `era`, standardized at `'Inflation & Rate Shock (2022)'`).
 * **Backtest Validation Table (`dim_failure`):** Dedicated 4-casualty dimension (`SVB` `2023-03-10` idx `61`, `SBNY` `2023-03-12` idx `61`, `SI` `2023-03-08` idx `61`, `FRC` `2023-05-01` idx `62`) joined on `bank_id` and isolated from the Bank slicer (`NoFilter`) on Screen 08.
 
-#### 3. UI/UX Guidelines & Native PBIR Dark Design System
-* **Canvas & Schema:** Standardized `1920 × 1080 px` (`FitToPage`), native `#0B1620` dark canvas, `#0F1D2C` sidebar, `#12243A` card containers, `#24405F` borders (`visualContainer/2.14.0`, zero static PNG backgrounds).
+#### 3. UI/UX Guidelines & Unified Dark Design System
+* **Canvas & Layout:** Standardized `1920 × 1080 px` (`FitToPage`), dark canvas `#0B1620`, sidebar `#0F1D2C`, card containers `#12243A`, `#24405F` borders, zero static PNG backgrounds.
 * **Synced Global Controls:** 4 Dropdown slicers (`Group`, `Macro era`, `Bank selector`, `Quarter range`) synced across all 9 pages (`Sync_Group`, `Sync_Era`, `Sync_Bank`, `Sync_Quarter`), paired with top-right `Prev / HOME / Next` `actionButton` navigation pills.
 * **Color System (Zero Conflict Design):** KPI card left accent bars use uniform Cyan (`#22D3EE`), reserving semantic colors strictly for **Bank Groups** (`#EF4444` Casualty, `#F59E0B` High-Stress Survivor, `#22D3EE` Regional Peer, `#A78BFA` Mega G-SIB) and the **4-Tier EWS Scale** (`<45.0` Green `#238823`, `45.0–59.9` Yellow `#FFFB00`, `60.0–79.9` Amber `#FFA600`, `≥80.0` Red `#E81123`).
 * **Typography & Citations:** **`Segoe UI`** applied uniformly across every visual container, with explicit regulatory formula subtitles and FDIC/FRED source footers on all 9 canvases.
@@ -482,7 +482,7 @@ flowchart TD
 
     subgraph PresentationComp["Presentation Component"]
         C11["Power BI DAX Measure Layer"]
-        C12["9-Page Standardized PBIR Dashboard"]
+        C12["9-Page Standardized Power BI Dashboard"]
         C13["Casualty Backtest & Bank Deep Dive"]
     end
 
@@ -503,7 +503,7 @@ flowchart TD
 
 #### 2. Testing & Validation Strategy
 * **Automated Unit & Analytics Testing:** **31 test cases** implemented across `tests/test_etl_qa.py` (22 ETL checks) and `tests/test_risk_metrics_qa.py` (9 analytics & SQL view checks) verifying code portability, row alignment (1,190 bank-quarters), accounting identity, loan sector balancing, OHLC bounding, and MySQL table/view integrity.
-* **PBIR Visual & Semantic QA:** Full schema, coordinate/overlap, font, and DAX measure verification across all 9 pages (`210` visuals, `152` verified model references, `0` overlaps).
+* **Power BI Dashboard & DAX QA:** Full visual layout, font, slicer sync, and DAX measure verification across all 9 pages (`1920 × 1080` standardized grid).
 * **Econometric Model Backtesting:** Empirical verification on Page 08 (`dim_failure`) confirming 4/4 casualties flagged RED (`SVB` 2022-Q3, `SI` 2022-Q4, `SBNY` 2017-Q4, `FRC` 2013-Q1) with **0.0% false alarms** across all 11 Regional Peers and Mega G-SIBs over 2008–2022.
 
 #### 3. Deployment Strategy

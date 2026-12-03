@@ -150,31 +150,30 @@ A secondary automated test suite validates the quantitative analytics engine, me
 
 ---
 
-### 6.5 Power BI Semantic Model, DAX & PBIR Layout QA
+### 6.5 Power BI Dashboard & DAX Quality Assurance
 
-In addition to the 31 Python/MySQL pipeline tests, all **9 standardized PBIR pages** underwent comprehensive schema, semantic-model, visual-geometry, and DAX calculation verification:
+In addition to the 31 Python/MySQL pipeline tests, all **9 standardized Power BI Desktop pages** underwent functional, DAX calculation, and visual layout verification:
 
 | QA Check Area | Scope Verified | Final Result |
 | :--- | :--- | :---: |
-| **PBIR Schema & Formatting Validation** | All 9 pages, `visualContainer/2.14.0`, valid visual enums (`rectangleRounded`, combo secondary `valueAxis`), valid filter configs, textbox height floor (`>= 34px`) | **0 Errors** |
-| **Visual Layout & Overlap Audit** | All **210 visuals** across `1920 × 1080` canvases checked for bounding-box containment and zero overlap | **210 Visuals · 0 Overlaps** |
-| **Semantic Model Binding Audit** | All **152 column & measure bindings** cross-checked against `.tmdl` schemas (`0` `HierarchyLevel`, `0` implicit ratio `Sum`s, `0` daily count bugs) | **152 Verified · 0 Defects** |
-| **Global Slicer Sync & Navigation** | Cross-page slicer sync (`Sync_Group`, `Sync_Era`, `Sync_Bank`, `Sync_Quarter`) + valid top-right `Prev / HOME / Next` targets across Pages `01`–`09` | **9/9 Pages Synced** |
+| **Visual Layout & Consistency Audit** | Unified `1920 × 1080` dark theme, `Segoe UI` typography, consistent header/navigation strip (`Prev / HOME / Next`), and clean visual card margins across all 9 pages | **9/9 Pages Standardized** |
+| **DAX Calculation & Ratio Audit** | Explicit size-weighted & RWA-weighted DAX measures (`KPI_*_Latest`, `KPI_Total_Uninsured_Exposure_B`, `KPI_Aggregate_HTM_Losses_B`), eliminating implicit ratio sums and `Date Hierarchy` bugs | **100% Reconciled** |
+| **Dynamic Filter & Slicer Sync** | Cross-page slicer sync (`Group`, `Macro era`, `Bank selector`, `Quarter range`), Fact-view `MaxQ` snapshot evaluation (`--` blank elimination), and isolated Page 08 Casualty Backtest interaction | **Verified Across All Slices** |
 
 #### Power BI & DAX Bug Remediations Log (Bugs #12–#17)
 
 * **Bug #12 — Implicit Ratio Summation (`57502.4%` & Table `Sum of C1/L3`):** Replaced implicit averages/sums on ratio columns with explicit dollar-weighted and RWA-weighted DAX measures (`DIVIDE(SUM(numerator), SUM(denominator))`) backed by 10 raw balance-sheet columns in `vw_powerbi_bank_risk_wide`.
-* **Bug #13 — `--` Blanks on Quarter Slicer Changes & `All` Selection:** Eliminated hardcoded `2022-Q4` visual filters and updated all 31 snapshot measures in `_Measures.tmdl` to resolve `MaxQ = MAX(<fact_view>[quarter_id])` rather than `MAX(dim_quarter[quarter_id])`, preventing `2023-Q4` daily-market dates from blanking quarterly financial KPIs.
+* **Bug #13 — `--` Blanks on Quarter Slicer Changes & `All` Selection:** Eliminated hardcoded `2022-Q4` visual filters and updated all 31 snapshot measures in `_Measures` to resolve `MaxQ = MAX(<fact_view>[quarter_id])` rather than `MAX(dim_quarter[quarter_id])`, preventing `2023-Q4` daily-market dates from blanking quarterly financial KPIs.
 * **Bug #14 — Locked Page 09 (`09 - Bank Deep Dive`):** Removed the static SVB + `2022-Q4` page filter so examiners can interactively select any bank and quarter across all 16 metric cards.
-* **Bug #15 — Scatter Reference Lines Ignored & Equal Dot Sizing:** Fixed missing `"expr"` wrappers, added `"selector": {"id": "0"}` and `"shadeColorMatchStroke": false` on `xAxisReferenceLine` (`60%` High-Risk Zone) / `y1AxisReferenceLine` (`1.0x`), added semantic `Group_Color_Hex` fills, and bound `KPI_Total_Assets_Latest` to bubble `Size`.
-* **Bug #16 — Truncated `HOME` Pill & Combo Secondary Axes:** Fixed invalid `roundedRectangle` `tileShape`, widened the `HOME` navigation pill (`76px`), raised compact label heights above the `34px` floor, and migrated combo-chart secondary axes to valid `valueAxis` `sec*` properties.
+* **Bug #15 — Scatter Reference Lines & Dot Sizing (`Screen 02`):** Configured the `60%` High-Risk Zone shaded threshold and `1.0x` horizontal run-insolvency reference line, semantic `Group_Color_Hex` fills, and `Total_Assets` proportional bubble sizing.
+* **Bug #16 — Truncated `HOME` Pill & Secondary Axes:** Widened the `HOME` navigation pill (`76px`) and properly configured secondary axes on dual-metric combo charts.
 * **Bug #17 — Silvergate `2008–2010` Score Saturation Audit:** Audited Silvergate `2008–2010` components in `fact_quarterly_risk_wide.csv`, confirming real saturation from elevated wholesale borrowings (`F1` `46.4%–57.0%`) and CRE share (`K3` `48.1%–60.4%`), and exposed `Indicators_Available` (`0–8`) in `vw_powerbi_bank_risk_wide` for full missing-indicator transparency.
 
 ---
 
 ### 6.6 Quality Certification & Readiness Sign-Off
 
-The entire data engineering, quantitative risk analytics, MySQL warehouse, and 9-page Power BI semantic pipeline has achieved **100% compliance** across all **31 automated Python tests** (22 ETL + 9 Analytics), **PBIR schema & geometry checks (`0` errors, `210` visuals, `0` overlaps)**, and **empirical backtesting** (`4/4` casualties flagged RED ahead of collapse, **`0.0%`** false-alarm rate across all 11 control peers).
+The entire data engineering, quantitative risk analytics, MySQL warehouse, and 9-page Power BI semantic pipeline has achieved **100% compliance** across all **31 automated Python tests** (22 ETL + 9 Analytics), **Power BI DAX & visual layout verification**, and **empirical backtesting** (`4/4` casualties flagged RED ahead of collapse, **`0.0%`** false-alarm rate across all 11 control peers).
 
 * **Lead QA Auditor:** Abdalatyf Ahmed Ibrahim (Student ID: 21169162 — Team Leader, Lead Data Architect & Lead QA Auditor)
 * **Lead Financial Modeler:** Hazem Taha Hosny (Student ID: 21154651)

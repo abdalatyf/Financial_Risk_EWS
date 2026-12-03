@@ -11,7 +11,7 @@
 
 ### 7.1 User Manual (Operational Guide)
 
-The **Financial Risk Early Warning System (EWS)** executive interface is delivered through a unified **9-page Microsoft Power BI PBIR report** (`1920 × 1080` dark theme) connected to the local MySQL relational data warehouse (`Financial_Risk_EWS_db`).
+The **Financial Risk Early Warning System (EWS)** executive interface is delivered through a unified **9-page Microsoft Power BI Desktop report** (`1920 × 1080` dark theme) connected to the local MySQL relational data warehouse (`Financial_Risk_EWS_db`).
 
 #### 1. System Navigation & Global Controls
 Every dashboard page features a synchronized left control sidebar (`#0F1D2C`) and top-right page navigation strip (`← / HOME / →`):
@@ -85,21 +85,22 @@ The warehouse tracks 22 fundamental financial metrics per bank-quarter extracted
 
 ---
 
-### 7.3 Project Presentation (15-Minute Defense Blueprint)
+### 7.3 Project Presentation (`design/Financial_Risk_EWS_Final_Presentation.pptx`)
 
-The final **15-minute DEPI defense presentation** (built in the official DEPI PowerPoint template) is structured across 9 focused slides with clear speaker ownership:
+The final **15-minute DEPI defense presentation** is built in the official DEPI template (`#047954`, `#0FAB7D`, `#336EA8`, `#D7B119`) and structured into the 10 mandatory slides:
 
-| Slide | Time | Presenter | Focus & Key Evidence |
-| :-: | :-: | :--- | :--- |
-| **01. Title & Team** | 0:30 | Abdalatyf | *Financial Risk EWS* (DEPI Round 5 — Group `BNS5_DAT3_S1`), all 6 team members, and GitHub link. |
-| **02. Problem Statement** | 1:30 | Hazem | March 2023 casualties (`SVB`, `SBNY`, `SI`, `FRC`) vs. why traditional `CET1 + ROA` stayed green before failure. |
-| **03. Dual-Sided Risk Thesis** | 1:30 | Hazem | Liability side (`L1` 94.4% uninsured deposits at SVB) × Asset side (`S1` 43.7% HTM lock-in + unrealized losses) → `L3` Fragility (`4.30x` SVB, `15.66x` FRC). |
-| **04. Data & Star Schema** | 2:00 | Abdalatyf | 20 banks × 60 quarters (`2008–2022`), FFIEC Call Reports + Yahoo Finance + FRED, Python ETL → MySQL Star Schema (`vw_powerbi_bank_risk_wide` `1,190` rows, `dim_failure`) → Power BI PBIR (`1920 × 1080`). |
-| **05. Quantitative EWS Engine** | 2:00 | Hazem | 32 risk ratios, 4-tier EWS scale (`<45 / 45–59.9 / 60–79.9 / >=80`), `acute_stress` & `fatal_boost` transparency, and size-weighted system ratios. |
-| **06. Live Dashboards (01–07, 09)** | 3:30 | Ibrahim, M. Kamel, Omar | **Screens 01 & 02** (`$4,023.7B` uninsured, `$228.5B` HTM loss, Threat Matrix & Vulnerability Scatter); **Screens 03, 04, 09** (HTM shock, Capital Dumbbell & unlocked Bank Deep Dive); **Screens 05–07** (Profitability, CRE/HHI & Market Signals). |
-| **07. Empirical Backtest (Screen 08)** | 2:00 | Ibrahim / Omar | **4/4 casualties flagged RED ahead of collapse** (`SVB` `2022-Q3` 2-qtr lead, `SI` `2022-Q4`, `SBNY` `2017-Q4`, `FRC` `2013-Q1`) with **0.0% False Alarm Rate** across all 11 Regional Peers & Mega G-SIBs. |
-| **08. Testing & Governance** | 1:00 | Abdalatyf | `31/31` automated Python/MySQL tests, `210` verified PBIR visuals (`0` overlaps, `152` verified bindings), strict Git feature branching & FDIC/FRED citations. |
-| **09. Policy Takeaways & Q&A** | 1:00 | All | AOCI opt-out elimination, continuous call-report liquidity stress monitoring, and live panel Q&A. |
+| Slide | Template Topic | Presenter | Focus & Key Evidence |
+| :-: | :--- | :--- | :--- |
+| **01** | **Cover** | Abdalatyf | *Financial Risk Early Warning System (EWS)* · DEPI Round 5 · Group `BNS5_DAT3_S1` · `Dec 4, 2026`. |
+| **02** | **Project Idea** | Hazem | Problem Statement (March 2023 failures vs. green CET1/ROA), Dual-Sided Risk Solution (`L1` 94.4% × `S1` 43.7% → `L3 = 4.30x`), 100% explainable FFIEC model. |
+| **03** | **Project Wireframe** | M. Lotfy | Unified 9-Screen Power BI Architecture Map (`1920 × 1080` layout, synced left sidebar, KPI strip, top-right nav, user journey `01 → 09`). |
+| **04** | **End Users + Features** | M. Kamel | Personas (Bank Examiners, ALCO/CROs, Equity Analysts) mapped to 4-tier Threat Matrix, Size-Weighted KPIs, `C6` HTM Shock, and Bank Deep Dive. |
+| **05** | **Data Structure** | Abdalatyf | MySQL Star Schema (`6` Dims + `3` Facts + `dim_failure` + `4` SQL Views), dataset shape (`1,190` bank-quarters, `40,460` risk metrics, `19,040` loan rows, `74,525` market rows), `Indicators_Available`. |
+| **06** | **Languages + Frameworks** | Abdalatyf | Core Stack (`Python 3.12`, `SQL`, `DAX`), Tools (`Pandas 2.2`, `NumPy 2.1`, `MySQL`, `Power BI Desktop`, `Figma`), Data Feeds (`FFIEC CDR`, `Yahoo Finance`, `FRED`). |
+| **07** | **Live Application + Test** | Ibrahim / Omar | Production 9-page dashboard results (`$4,023.7B` uninsured, `$228.5B` HTM loss), **4/4 casualties flagged RED** (`SVB` `2022-Q3`, `SI` `2022-Q4`, `SBNY` `2017-Q4`, `FRC` `2013-Q1`), **0.0% Control False Alarm Rate**, `31/31` passing QA tests. |
+| **08** | **Deliverables** | Abdalatyf | Complete DEPI Deliverables (Docs `01`–`07`, `README.md`, Python ETL & Risk Engine, MySQL DB, 9-Page Dashboard, GitHub Repo) + 4 Milestone Dates (`16 Oct` → `04 Dec`). |
+| **09** | **Project Team + Roles** | All | Full 6-member team with Student IDs, roles, Power BI screen ownership (`Ibrahim 01/02/08`, `Kamel 03/04/09`, `Omar 05/06/07`), and Git feature branching. |
+| **10** | **Thank You** | Abdalatyf | GitHub link (`https://github.com/abdalatyf/Financial_Risk_EWS`), contact (`abdalatyfahmed@gmail.com`), and live panel Q&A invitation. |
 
 #### Anticipated Panel Questions & Prepared Defense Answers
 * **Q1: Why did you stop the quarterly financial panel at Q4 2022 rather than March 2023?**

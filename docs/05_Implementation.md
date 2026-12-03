@@ -61,7 +61,7 @@ The project development lifecycle is managed via Git and hosted publicly on GitH
 #### 1. Branching Strategy
 The team employs a modified **GitFlow** and **Feature Branching** workflow:
 * `main`: Protected production branch; only tested, certified code signed off by the Team Leader and QA Lead is merged here.
-* `review/all-dashboards`: Integration & standardization branch unifying all 9 Power BI screens (`PBIR 2.14.0`) and semantic model upgrades before final merge.
+* `review/all-dashboards`: Integration & standardization branch unifying all 9 Power BI Desktop screens and semantic model upgrades before final merge.
 * `feature/*`: Dedicated developer branches following the team screen allocation and Conventional Commit prefixes:
   * `feature/ibrahim-mosleh` (**Ibrahim Mosleh Ibrahim** — Screens **01, 02, 08**): `feat(pbi-page-1-2-8): implement Command Center, Funding Risk, and Composite model`
   * `feature/mohamed-kamel` (**Mohamed Kamel Farouk** — Screens **03, 04, 09**): `feat(pbi-page-3-4-9): implement Securities Shock, Capital Adequacy, and Deep Dive`
@@ -80,7 +80,7 @@ Every commit adheres to Conventional Commits standards:
 * `refactor:` Code improvements that do not alter output logic.
 
 #### 3. Continuous Integration & Quality Gate
-Before merging code into `main`, the full automated test suite `python -m unittest discover -s tests` must execute with a 100% pass rate across all **31 test cases** alongside full PBIR visual/schema verification.
+Before merging code into `main`, the full automated test suite `python -m unittest discover -s tests` must execute with a 100% pass rate across all **31 test cases** alongside full Power BI visual and DAX verification.
 
 ---
 
