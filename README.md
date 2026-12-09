@@ -22,7 +22,7 @@ To prove *why* SVB failed while others survived, our EWS contrasts Silicon Valle
 | **1** | **Crisis Casualties** | Silicon Valley Bank, Signature Bank, First Republic, Silvergate |
 | **2** | **High-Stress Survivors** | PacWest, Western Alliance, Zions, Comerica, NYCB |
 | **3** | **Regional Peers** | KeyBank, Fifth Third, Regions Bank, M&T, Huntington, Citizens |
-| **4** | **Mega G-SIBs** | JPMorgan, Bank of America, Wells Fargo, PNC, U.S. Bank |
+| **4** | **Large National Banks** | JPMorgan, Bank of America, Wells Fargo, PNC, U.S. Bank |
 
 ---
 

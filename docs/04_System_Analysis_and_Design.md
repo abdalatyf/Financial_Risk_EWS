@@ -411,7 +411,7 @@ To guarantee mathematical rigor and zero implicit-aggregation distortion in Powe
 #### 3. UI/UX Guidelines & Unified Dark Design System
 * **Canvas & Layout:** Standardized `1920 × 1080 px` (`FitToPage`), dark canvas `#0B1620`, sidebar `#0F1D2C`, card containers `#12243A`, `#24405F` borders, zero static PNG backgrounds.
 * **Synced Global Controls:** 4 Dropdown slicers (`Group`, `Macro era`, `Bank selector`, `Quarter range`) synced across all 9 pages (`Sync_Group`, `Sync_Era`, `Sync_Bank`, `Sync_Quarter`), paired with top-right `Prev / HOME / Next` `actionButton` navigation pills.
-* **Color System (Zero Conflict Design):** KPI card left accent bars use uniform Cyan (`#22D3EE`), reserving semantic colors strictly for **Bank Groups** (`#EF4444` Casualty, `#F59E0B` High-Stress Survivor, `#22D3EE` Regional Peer, `#A78BFA` Mega G-SIB) and the **4-Tier EWS Scale** (`<45.0` Green `#238823`, `45.0–59.9` Yellow `#FFFB00`, `60.0–79.9` Amber `#FFA600`, `≥80.0` Red `#E81123`).
+* **Consistent Theme Palette:** KPI card left accent bars use uniform Cyan (`#22D3EE`), distinguishing KPI headers cleanly from **Bank Groups** (`#EF4444` Casualty, `#F59E0B` High-Stress Survivor, `#22D3EE` Regional Peer, `#A78BFA` Large National Bank) and the **4-Tier EWS Scale** (`<45.0` Green `#238823`, `45.0–59.9` Yellow `#FFFB00`, `60.0–79.9` Amber `#FFA600`, `≥80.0` Red `#E81123`).
 * **Typography & Citations:** **`Segoe UI`** applied uniformly across every visual container, with explicit regulatory formula subtitles and FDIC/FRED source footers on all 9 canvases.
 
 ---
@@ -504,7 +504,7 @@ flowchart TD
 #### 2. Testing & Validation Strategy
 * **Automated Unit & Analytics Testing:** **31 test cases** implemented across `tests/test_etl_qa.py` (22 ETL checks) and `tests/test_risk_metrics_qa.py` (9 analytics & SQL view checks) verifying code portability, row alignment (1,190 bank-quarters), accounting identity, loan sector balancing, OHLC bounding, and MySQL table/view integrity.
 * **Power BI Dashboard & DAX QA:** Full visual layout, font, slicer sync, and DAX measure verification across all 9 pages (`1920 × 1080` standardized grid).
-* **Econometric Model Backtesting:** Empirical verification on Page 08 (`dim_failure`) confirming 4/4 casualties flagged RED (`SVB` 2022-Q3, `SI` 2022-Q4, `SBNY` 2017-Q4, `FRC` 2013-Q1) with **0.0% false alarms** across all 11 Regional Peers and Mega G-SIBs over 2008–2022.
+* **Retrospective Backtest Validation:** Empirical verification on Page 08 (`dim_failure`) confirming 4/4 casualties reached RED (`SVB` 2022-Q3, `SI` 2022-Q4, `SBNY` 2017-Q4, `FRC` 2013-Q1) with **0 RED quarters across all 11 sound peers** (Regional Peers + Large National Banks; High-Stress Survivors checked separately at `7.3%`).
 
 #### 3. Deployment Strategy
 * **Automated Provisioning:** Standardized `setup_and_run.bat` creates a Python virtual environment (`.venv`), installs locked dependencies from `requirements.txt`, executes the 5-stage ETL pipeline, runs the 20-test QA suite, and loads the MySQL database in a single automated command.

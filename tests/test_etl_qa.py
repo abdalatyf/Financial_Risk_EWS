@@ -50,7 +50,7 @@ class TestETLQualityAssurance(unittest.TestCase):
         self.assertEqual(len(df_banks), 20, "Must contain exactly 20 banks")
         self.assertEqual(df_banks['idrssd'].nunique(), 20, "All 20 IDRSSD must be unique")
         self.assertEqual(df_banks['tier'].nunique(), 4, "Must cover all 4 tiers (1 to 4)")
-        expected_tiers = {1: "Crisis Casualty", 2: "High-Stress Survivor", 3: "Regional Peer", 4: "Mega G-SIB"}
+        expected_tiers = {1: "Crisis Casualty", 2: "High-Stress Survivor", 3: "Regional Peer", 4: "Large National Bank"}
         for tier_num, label in expected_tiers.items():
             self.assertTrue((df_banks[df_banks['tier'] == tier_num]['tier_label'] == label).all())
 

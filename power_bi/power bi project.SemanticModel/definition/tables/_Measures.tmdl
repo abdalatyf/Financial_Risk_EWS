@@ -339,7 +339,7 @@ table _Measures
 			    "Crisis Casualty",      "#EF4444",
 			    "High-Stress Survivor", "#F59E0B",
 			    "Regional Peer",        "#22D3EE",
-			    "Mega G-SIB",           "#A78BFA",
+			    "Large National Bank",  "#A78BFA",
 			    "#94A3B8"
 			)
 		displayFolder: Visual Helpers
@@ -441,7 +441,7 @@ table _Measures
 			        COUNTROWS(FILTER('financial_risk_ews_db vw_powerbi_bank_risk_wide', 'financial_risk_ews_db vw_powerbi_bank_risk_wide'[EWS_Composite_Score] >= 80)),
 			        COUNTROWS(FILTER('financial_risk_ews_db vw_powerbi_bank_risk_wide', NOT ISBLANK('financial_risk_ews_db vw_powerbi_bank_risk_wide'[EWS_Composite_Score])))
 			    ),
-			    'financial_risk_ews_db dim_bank'[tier_label] IN {"Regional Peer", "Mega G-SIB"}
+			    'financial_risk_ews_db dim_bank'[tier_label] IN {"Regional Peer", "Large National Bank"}
 			)
 		formatString: 0.0%
 		displayFolder: Backtest Validation

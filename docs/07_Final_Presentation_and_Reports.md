@@ -19,7 +19,7 @@ Every dashboard page features a synchronized left control sidebar (`#0F1D2C`) an
   * *Tier 1:* Crisis Casualties (`SVB`, `SBNY`, `FRC`, `SI`)
   * *Tier 2:* High-Stress Survivors (`PACW`, `WAL`, `CMA`, `ZION`, `NYCB`)
   * *Tier 3:* Regional Peers (`KEY`, `FITB`, `MTB`, `HBAN`, `CFG`, `RF`)
-  * *Tier 4:* Mega G-SIBs (`JPM`, `BAC`, `WFC`, `PNC`, `USB`)
+  * *Tier 4:* Large National Banks (`JPM`, `BAC`, `WFC`, `PNC`, `USB`)
 * **Macro Era Slicer:** Slice chronologically (`era_order`) across 5 monetary regimes (`GFC (2008-2009)`, `ZIRP & Recovery (2010-2015)`, `Rate Normalization (2016-2019)`, `COVID Deposit Surge (2020-2021)`, `Inflation & Rate Shock (2022)`).
 * **Bank Selector & Quarter Range Slicers:** Filter any bank or quarter between `2008-Q1` and `2022-Q4`. Snapshot KPI cards automatically resolve the latest quarter inside the active selection without showing `--` blanks.
 
@@ -27,7 +27,7 @@ Every dashboard page features a synchronized left control sidebar (`#0F1D2C`) an
 * **Screens 01, 02, 08** *(Ibrahim Mosleh)*:
   * **Screen 01 (`Executive Command Center`):** Tracks size-weighted Composite EWS Score, Critical RED Banks (`>= 80`), Total Uninsured Exposure (`$4,023.7B` in `2022-Q4`), Aggregate HTM Losses (`$228.5B`), and the 20-bank **Threat Matrix**.
   * **Screen 02 (`Funding & Run Risk`):** Cross-tabulates `L1` Uninsured Share vs. `L3` Liquidity Fragility Ratio scaled by `Total Assets` with a dashed `60%` High-Risk Zone shaded region and `1.0x` run-insolvency threshold, alongside wholesale/FHLB reliance and deposit velocity (`L4`, `L5`).
-  * **Screen 08 (`Composite Model & Backtest`):** Compares `EWS_Composite_Score` against `Traditional Baseline (C1 + P1)`, reports **0.0% Control False Alarm Rate** across Regional Peers & Mega G-SIBs, and presents the **Backtest Lead-Time Validation** table (`dim_failure`, isolated from the Bank slicer via `NoFilter`).
+  * **Screen 08 (`Composite Model & Backtest`):** Compares `EWS_Composite_Score` against `Traditional Baseline (C1 + P1)`, reports **0 RED quarters across 11 sound peers** (Regional Peers & Large National Banks) alongside the separate High-Stress tier rate (`7.3%`), and presents the **Backtest Lead-Time Validation** table (`dim_failure`, isolated from the Bank slicer via `NoFilter`).
 * **Screens 03, 04, 09** *(Mohamed Kamel)*:
   * **Screen 03 (`Securities & Rate Shock`):** Quantifies HTM bond lock-in (`S1`), unrealized HTM/AFS losses (`S2`, `S3`, `S5`), and capital erosion (`C4`, `C5`).
   * **Screen 04 (`Capital Adequacy`):** Benchmarks reported `C1 CET1` / `C2 Tier 1` against mark-to-market `C6` Adjusted Tier 1 capital with PCA `6.0%` and `6.5%` thresholds.
@@ -87,20 +87,21 @@ The warehouse tracks 22 fundamental financial metrics per bank-quarter extracted
 
 ### 7.3 Project Presentation (`design/Financial_Risk_EWS_Final_Presentation.pptx`)
 
-The final **15-minute DEPI defense presentation** is built in the official DEPI template (`#047954`, `#0FAB7D`, `#336EA8`, `#D7B119`) and structured into the 10 mandatory slides:
+The final **15-minute DEPI defense presentation** is built in the official DEPI template (`#047954`, `#0FAB7D`, `#336EA8`, `#D7B119`) and structured into **11 slides** (covering the 10 mandatory template slides plus a dedicated **Limitations & Methodological Caveats** defense slide):
 
 | Slide | Template Topic | Presenter | Focus & Key Evidence |
 | :-: | :--- | :--- | :--- |
-| **01** | **Cover** | Abdalatyf | *Financial Risk Early Warning System (EWS)* · DEPI Round 5 · Group `BNS5_DAT3_S1` · `Dec 4, 2026`. |
-| **02** | **Project Idea** | Hazem | Problem Statement (March 2023 failures vs. green CET1/ROA), Dual-Sided Risk Solution (`L1` 94.4% × `S1` 43.7% → `L3 = 4.30x`), 100% explainable FFIEC model. |
+| **01** | **Cover** | Abdalatyf | *Financial Risk Early Warning System (EWS)* · Retrospective Case Study (1,190 Bank-Quarters, Cut-off Q4 2022) · Group `BNS5_DAT3_S1` · `Dec 4, 2026`. |
+| **02** | **Project Idea** | Hazem | Problem Statement (SVB bank-level `CET1 = 15.26%` vs `12.1%` BHC), HTM vs AOCI mechanism rewrite, Liability/Asset Valuation (`S1, S3, C6`) & single 4-tier EWS (`<45 / 45–59.9 / 60–79.9 / >=80`) + `fatal_boost` rules. |
 | **03** | **Project Wireframe** | M. Lotfy | Unified 9-Screen Power BI Architecture Map (`1920 × 1080` layout, synced left sidebar, KPI strip, top-right nav, user journey `01 → 09`). |
-| **04** | **End Users + Features** | M. Kamel | Personas (Bank Examiners, ALCO/CROs, Equity Analysts) mapped to 4-tier Threat Matrix, Size-Weighted KPIs, `C6` HTM Shock, and Bank Deep Dive. |
-| **05** | **Data Structure** | Abdalatyf | MySQL Star Schema (`6` Dims + `3` Facts + `dim_failure` + `4` SQL Views), dataset shape (`1,190` bank-quarters, `40,460` risk metrics, `19,040` loan rows, `74,525` market rows), `Indicators_Available`. |
-| **06** | **Languages + Frameworks** | Abdalatyf | Core Stack (`Python 3.12`, `SQL`, `DAX`), Tools (`Pandas 2.2`, `NumPy 2.1`, `MySQL`, `Power BI Desktop`, `Figma`), Data Feeds (`FFIEC CDR`, `Yahoo Finance`, `FRED`). |
-| **07** | **Live Application + Test** | Ibrahim / Omar | Production 9-page dashboard results (`$4,023.7B` uninsured, `$228.5B` HTM loss), **4/4 casualties flagged RED** (`SVB` `2022-Q3`, `SI` `2022-Q4`, `SBNY` `2017-Q4`, `FRC` `2013-Q1`), **0.0% Control False Alarm Rate**, `31/31` passing QA tests. |
+| **04** | **End Users + Features** | M. Kamel | Personas (Bank Examiners, ALCO/CROs, Equity Analysts) mapped to 4-tier Threat Matrix, Size-Weighted KPIs, pre-tax `C6` HTM Shock, and 16-KPI Deep Dive. |
+| **05** | **Data Structure** | Abdalatyf | MySQL Star Schema (`6` Dims + `3` Facts + `dim_failure` + `4` SQL Views), `1,190` bank-quarters (`FRC` 50q, 19 banks 60q), tolerances (`<= 0.1%` `test_08`, `<= $1K` `test_09`), Large National Banks tier rename. |
+| **06** | **Languages + Frameworks** | Abdalatyf | Core Stack (`Python 3.12`, `SQL`, `DAX`), Tools (`Pandas 2.2`, `NumPy 2.1`, `MySQL`, `Power BI Desktop`, `Figma`), Data Feeds (`FFIEC CDR`, `Yahoo Finance`, `FRED`), parameterized queries. |
+| **07** | **Live Application + Test** | Ibrahim / Omar | Backtest table showing **First Ever RED**, **Final Unbroken RED Run**, and **Total RED Quarters** (`SVB` 2q, `SBNY` 11q / 21q gap, `SI` 1q wind-down, `FRC` 29q / 41q gap), `0 / 660` RED across 11 sound peers vs `22 / 300 (7.3%)` High-Stress, `31/31` QA tests. |
 | **08** | **Deliverables** | Abdalatyf | Complete DEPI Deliverables (Docs `01`–`07`, `README.md`, Python ETL & Risk Engine, MySQL DB, 9-Page Dashboard, GitHub Repo) + 4 Milestone Dates (`16 Oct` → `04 Dec`). |
-| **09** | **Project Team + Roles** | All | Full 6-member team with Student IDs, roles, Power BI screen ownership (`Ibrahim 01/02/08`, `Kamel 03/04/09`, `Omar 05/06/07`), and Git feature branching. |
-| **10** | **Thank You** | Abdalatyf | GitHub link (`https://github.com/abdalatyf/Financial_Risk_EWS`), contact (`abdalatyfahmed@gmail.com`), and live panel Q&A invitation. |
+| **09** | **Project Team + Roles** | All | 6-member team (without personal IDs/emails for public GitHub safety), Lotfy & Hazem updated roles, Power BI screen ownership (`Ibrahim 01/02/08`, `Kamel 03/04/09`, `Omar 05/06/07`). |
+| **10** | **Limitations & Caveats** | Hazem / Abdalatyf | Small sample (`n=4` failures), retrospective design & hindsight peer grouping, FFIEC ~30-day filing lag, chronic vs acute flags (`FRC`/`SBNY`), bank-level vs BHC data, no AOCI opt-out flag (`C6` pre-tax HTM-only). |
+| **11** | **Thank You & Citations** | Abdalatyf | Full sources (FFIEC CDR Call Reports, FDIC PCA & Failure/Wind-down records, FRED `DFF`, Yahoo Finance) & GitHub URL (`github.com/abdalatyf/Financial_Risk_EWS`). |
 
 #### Anticipated Panel Questions & Prepared Defense Answers
 * **Q1: Why did you stop the quarterly financial panel at Q4 2022 rather than March 2023?**

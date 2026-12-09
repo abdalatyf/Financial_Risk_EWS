@@ -146,7 +146,7 @@ A secondary automated test suite validates the quantitative analytics engine, me
 | **TC-AN-06** | Mathematical Bounds | Composite EWS Score Bounds | All scores strictly in $[0, 100]$, alert levels strictly in GREEN/YELLOW/AMBER/RED | **PASS** |
 | **TC-AN-07** | Relational Consistency | Loan View Balance Sum Integrity | $\sum(\text{View Loan Amount}) \equiv \sum(\text{Fact Loan Balances})$ ($0$ discrepancy) | **PASS** |
 | **TC-AN-08** | Early Warning Lead Time | Supervisory Lead Time Horizon | SVB triggers critical **RED** alert by Q3 2022 ($\ge 2$ quarters ahead of crisis) | **PASS** |
-| **TC-AN-09** | Systemic Generalization | 2022-Q4 Tier Separation Benchmark | 4 Casualties RED ($\ge 80$), 5 Survivors AMBER ($60-80$), G-SIBs Safe/Watchlist ($<60$) | **PASS** |
+| **TC-AN-09** | Systemic Generalization | 2022-Q4 Tier Separation Benchmark | 4 Casualties RED ($\ge 80$), 5 Survivors AMBER ($60-80$), Large National Safe/Watchlist ($<60$) | **PASS** |
 
 ---
 
