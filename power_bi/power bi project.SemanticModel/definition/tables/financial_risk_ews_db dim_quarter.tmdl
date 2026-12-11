@@ -16,8 +16,6 @@ table 'financial_risk_ews_db dim_quarter'
 		summarizeBy: sum
 		sourceColumn: year
 
-		changedProperty = DataType
-
 		annotation SummarizationSetBy = Automatic
 
 	column quarter_num
@@ -50,8 +48,30 @@ table 'financial_risk_ews_db dim_quarter'
 		lineageTag: addff0f9-db8e-472b-8b4d-3f129c2a12cb
 		summarizeBy: none
 		sourceColumn: era
+		sortByColumn: era_order
 
 		annotation SummarizationSetBy = Automatic
+
+	column quarter_index =
+			RANKX(ALL('financial_risk_ews_db dim_quarter'), 'financial_risk_ews_db dim_quarter'[quarter_end_date], , ASC, DENSE)
+		dataType: int64
+		formatString: 0
+		lineageTag: 22b10001-0001-4000-8000-000000000001
+		summarizeBy: none
+
+	column era_order =
+			SWITCH(
+			    TRUE(),
+			    'financial_risk_ews_db dim_quarter'[year] <= 2009, 1,
+			    'financial_risk_ews_db dim_quarter'[year] <= 2015, 2,
+			    'financial_risk_ews_db dim_quarter'[year] <= 2019, 3,
+			    'financial_risk_ews_db dim_quarter'[year] <= 2021, 4,
+			    5
+			)
+		dataType: int64
+		formatString: 0
+		lineageTag: 22b10001-0001-4000-8000-000000000002
+		summarizeBy: none
 
 	partition 'financial_risk_ews_db dim_quarter' = m
 		mode: import

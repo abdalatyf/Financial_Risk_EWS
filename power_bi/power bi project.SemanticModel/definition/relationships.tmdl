@@ -36,3 +36,7 @@ relationship AutoDetected_39fab3b5-7934-47ab-b9d7-3c27c1bb1e80
 	fromColumn: 'financial_risk_ews_db vw_powerbi_loan_concentration'.quarter_id
 	toColumn: 'financial_risk_ews_db dim_quarter'.quarter_id
 
+relationship dim_failure_to_dim_bank
+	fromColumn: dim_failure.bank_id
+	toColumn: 'financial_risk_ews_db dim_bank'.bank_id
+

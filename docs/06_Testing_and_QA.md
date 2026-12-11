@@ -146,16 +146,37 @@ A secondary automated test suite validates the quantitative analytics engine, me
 | **TC-AN-06** | Mathematical Bounds | Composite EWS Score Bounds | All scores strictly in $[0, 100]$, alert levels strictly in GREEN/YELLOW/AMBER/RED | **PASS** |
 | **TC-AN-07** | Relational Consistency | Loan View Balance Sum Integrity | $\sum(\text{View Loan Amount}) \equiv \sum(\text{Fact Loan Balances})$ ($0$ discrepancy) | **PASS** |
 | **TC-AN-08** | Early Warning Lead Time | Supervisory Lead Time Horizon | SVB triggers critical **RED** alert by Q3 2022 ($\ge 2$ quarters ahead of crisis) | **PASS** |
-| **TC-AN-09** | Systemic Generalization | 2022-Q4 Tier Separation Benchmark | 4 Casualties RED ($\ge 80$), 5 Survivors AMBER ($60-80$), G-SIBs Safe/Watchlist ($<60$) | **PASS** |
+| **TC-AN-09** | Systemic Generalization | 2022-Q4 Tier Separation Benchmark | 4 Casualties RED ($\ge 80$), 5 Survivors AMBER ($60-80$), Large National Safe/Watchlist ($<60$) | **PASS** |
 
 ---
 
-### 6.5 Quality Certification & Readiness Sign-Off
+### 6.5 Power BI Dashboard & DAX Quality Assurance
 
-The entire data engineering and quantitative risk analytics pipeline has achieved **100% compliance** across all **31 automated tests** (22 ETL tests + 9 Analytics tests). The data warehouse and Power BI analytical views are verified clean, mathematically reconciled, and certified ready for dashboard rendering.
+In addition to the 31 Python/MySQL pipeline tests, all **9 standardized Power BI Desktop pages** underwent functional, DAX calculation, and visual layout verification:
 
-* **Lead QA Auditor:** Abdalatyf Ahmed Ibrahim (Team Leader, Lead Data Architect & Lead QA Auditor)  
-* **Lead Financial Modeler:** Hazem Taha Hosny (Student ID: 21154651)  
-* **Lead UI/UX Designer & Storyboard:** Mohamed Lotfy Makram (Student ID: 21080880)  
-* **Power BI & Visual Analytics Team:** Mohamed Kamel Farouk (21035035), Omar Mohamed Abdulwahab (21172370), Ibrahim Mosleh Ibrahim (21167200)  
+| QA Check Area | Scope Verified | Final Result |
+| :--- | :--- | :---: |
+| **Visual Layout & Consistency Audit** | Unified `1920 × 1080` dark theme, `Segoe UI` typography, consistent header/navigation strip (`Prev / HOME / Next`), and clean visual card margins across all 9 pages | **9/9 Pages Standardized** |
+| **DAX Calculation & Ratio Audit** | Explicit size-weighted & RWA-weighted DAX measures (`KPI_*_Latest`, `KPI_Total_Uninsured_Exposure_B`, `KPI_Aggregate_HTM_Losses_B`), eliminating implicit ratio sums and `Date Hierarchy` bugs | **100% Reconciled** |
+| **Dynamic Filter & Slicer Sync** | Cross-page slicer sync (`Group`, `Macro era`, `Bank selector`, `Quarter range`), Fact-view `MaxQ` snapshot evaluation (`--` blank elimination), and isolated Page 08 Casualty Backtest interaction | **Verified Across All Slices** |
+
+#### Power BI & DAX Bug Remediations Log (Bugs #12–#17)
+
+* **Bug #12 — Implicit Ratio Summation (`57502.4%` & Table `Sum of C1/L3`):** Replaced implicit averages/sums on ratio columns with explicit dollar-weighted and RWA-weighted DAX measures (`DIVIDE(SUM(numerator), SUM(denominator))`) backed by 10 raw balance-sheet columns in `vw_powerbi_bank_risk_wide`.
+* **Bug #13 — `--` Blanks on Quarter Slicer Changes & `All` Selection:** Eliminated hardcoded `2022-Q4` visual filters and updated all 31 snapshot measures in `_Measures` to resolve `MaxQ = MAX(<fact_view>[quarter_id])` rather than `MAX(dim_quarter[quarter_id])`, preventing `2023-Q4` daily-market dates from blanking quarterly financial KPIs.
+* **Bug #14 — Locked Page 09 (`09 - Bank Deep Dive`):** Removed the static SVB + `2022-Q4` page filter so examiners can interactively select any bank and quarter across all 16 metric cards.
+* **Bug #15 — Scatter Reference Lines & Dot Sizing (`Screen 02`):** Configured the `60%` High-Risk Zone shaded threshold and `1.0x` horizontal run-insolvency reference line, semantic `Group_Color_Hex` fills, and `Total_Assets` proportional bubble sizing.
+* **Bug #16 — Truncated `HOME` Pill & Secondary Axes:** Widened the `HOME` navigation pill (`76px`) and properly configured secondary axes on dual-metric combo charts.
+* **Bug #17 — Silvergate `2008–2010` Score Saturation Audit:** Audited Silvergate `2008–2010` components in `fact_quarterly_risk_wide.csv`, confirming real saturation from elevated wholesale borrowings (`F1` `46.4%–57.0%`) and CRE share (`K3` `48.1%–60.4%`), and exposed `Indicators_Available` (`0–8`) in `vw_powerbi_bank_risk_wide` for full missing-indicator transparency.
+
+---
+
+### 6.6 Quality Certification & Readiness Sign-Off
+
+The entire data engineering, quantitative risk analytics, MySQL warehouse, and 9-page Power BI semantic pipeline has achieved **100% compliance** across all **31 automated Python tests** (22 ETL + 9 Analytics), **Power BI DAX & visual layout verification**, and **empirical backtesting** (`4/4` casualties flagged RED ahead of collapse, **`0.0%`** false-alarm rate across all 11 control peers).
+
+* **Lead QA Auditor:** Abdalatyf Ahmed Ibrahim (Student ID: 21169162 — Team Leader, Lead Data Architect & Lead QA Auditor)
+* **Lead Financial Modeler:** Hazem Taha Hosny (Student ID: 21154651)
+* **Lead UI/UX Designer & Storyboard:** Mohamed Lotfy Makram (Student ID: 21080880)
+* **Power BI Team:** Ibrahim Mosleh Ibrahim (21167200 — Screens `01, 02, 08`), Mohamed Kamel Farouk (21035035 — Screens `03, 04, 09`), Omar Mohamed Abdulwahab (21172370 — Screens `05, 06, 07`)
 * **Approved by:** Abdalatyf Ahmed Ibrahim (Team Leader)
