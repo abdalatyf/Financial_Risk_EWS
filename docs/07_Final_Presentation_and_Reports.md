@@ -87,21 +87,24 @@ The warehouse tracks 22 fundamental financial metrics per bank-quarter extracted
 
 ### 7.3 Project Presentation (`design/Financial_Risk_EWS_Final_Presentation.pptx`)
 
-The final **15-minute DEPI defense presentation** is built in the official DEPI template (`#047954`, `#0FAB7D`, `#336EA8`, `#D7B119`) and structured into **11 slides** (covering the 10 mandatory template slides plus a dedicated **Limitations & Methodological Caveats** defense slide):
+The final **15-minute DEPI defense presentation** is built in the official DEPI template (`#047954`, `#0FAB7D`, `#336EA8`, `#D7B119`) and structured into **14 storytelling slides** (adding an Outline, a strong Opening Hook, a Key Findings Summary before the Wireframe, and a dedicated Limitations slide):
 
-| Slide | Template Topic | Presenter | Focus & Key Evidence |
+| Slide | Section | Presenter | Focus & Key Evidence |
 | :-: | :--- | :--- | :--- |
-| **01** | **Cover** | Abdalatyf | *Financial Risk Early Warning System (EWS)* · Retrospective Case Study (1,190 Bank-Quarters, Cut-off Q4 2022) · Group `BNS5_DAT3_S1` · `Dec 4, 2026`. |
-| **02** | **Project Idea** | Hazem | Problem Statement (SVB bank-level `CET1 = 15.26%` vs `12.1%` BHC), HTM vs AOCI mechanism rewrite, Liability/Asset Valuation (`S1, S3, C6`) & single 4-tier EWS (`<45 / 45–59.9 / 60–79.9 / >=80`) + `fatal_boost` rules. |
-| **03** | **Project Wireframe** | M. Lotfy | Unified 9-Screen Power BI Architecture Map (`1920 × 1080` layout, synced left sidebar, KPI strip, top-right nav, user journey `01 → 09`). |
-| **04** | **End Users + Features** | M. Kamel | Personas (Bank Examiners, ALCO/CROs, Equity Analysts) mapped to 4-tier Threat Matrix, Size-Weighted KPIs, pre-tax `C6` HTM Shock, and 16-KPI Deep Dive. |
-| **05** | **Data Structure** | Abdalatyf | MySQL Star Schema (`6` Dims + `3` Facts + `dim_failure` + `4` SQL Views), `1,190` bank-quarters (`FRC` 50q, 19 banks 60q), tolerances (`<= 0.1%` `test_08`, `<= $1K` `test_09`), Large National Banks tier rename. |
-| **06** | **Languages + Frameworks** | Abdalatyf | Core Stack (`Python 3.12`, `SQL`, `DAX`), Tools (`Pandas 2.2`, `NumPy 2.1`, `MySQL`, `Power BI Desktop`, `Figma`), Data Feeds (`FFIEC CDR`, `Yahoo Finance`, `FRED`), parameterized queries. |
-| **07** | **Live Application + Test** | Ibrahim / Omar | Backtest table showing **First Ever RED**, **Final Unbroken RED Run**, and **Total RED Quarters** (`SVB` 2q, `SBNY` 11q / 21q gap, `SI` 1q wind-down, `FRC` 29q / 41q gap), `0 / 660` RED across 11 sound peers vs `22 / 300 (7.3%)` High-Stress, `31/31` QA tests. |
-| **08** | **Deliverables** | Abdalatyf | Complete DEPI Deliverables (Docs `01`–`07`, `README.md`, Python ETL & Risk Engine, MySQL DB, 9-Page Dashboard, GitHub Repo) + 4 Milestone Dates (`16 Oct` → `04 Dec`). |
-| **09** | **Project Team + Roles** | All | 6-member team (without personal IDs/emails for public GitHub safety), Lotfy & Hazem updated roles, Power BI screen ownership (`Ibrahim 01/02/08`, `Kamel 03/04/09`, `Omar 05/06/07`). |
-| **10** | **Limitations & Caveats** | Hazem / Abdalatyf | Small sample (`n=4` failures), retrospective design & hindsight peer grouping, FFIEC ~30-day filing lag, chronic vs acute flags (`FRC`/`SBNY`), bank-level vs BHC data, no AOCI opt-out flag (`C6` pre-tax HTM-only). |
-| **11** | **Thank You & Citations** | Abdalatyf | Full sources (FFIEC CDR Call Reports, FDIC PCA & Failure/Wind-down records, FRED `DFF`, Yahoo Finance) & GitHub URL (`github.com/abdalatyf/Financial_Risk_EWS`). |
+| **01** | **Cover** | Abdalatyf | *Financial Risk EWS* · Retrospective Case Study (1,190 Bank-Quarters, Cut-off Q4 2022) · Mentor & Supervisor · `Dec 12, 2026`. |
+| **02** | **Presentation Outline** | Abdalatyf | 5-Act storytelling roadmap connecting Hook → Findings → UX → Data/Backtest → Team & Limitations. |
+| **03** | **The Hook** | Hazem | *"How did a bank with 15.26% CET1 collapse in 48 hours?"* (`15.26% → 1.65%`, `94.4%` uninsured, `$228.5B` HTM losses). |
+| **04** | **Project Idea** | Hazem | Blind spot, Dual-Sided EWS (`L1/L3` + Asset Valuation `S1, S3, C6`), single 4-tier scale (`<45 / 45–59.9 / 60–79.9 / >=80`) + fatal boosts; `34` catalog metrics, `8` in composite. |
+| **05** | **Key Findings Summary** | Hazem / Abdalatyf | 4 headline KPIs (`$4,023.7B` domestic uninsured / `$4,611.1B` consolidated, `$228.5B` HTM losses, `4/4 RED`, `0/660` sound peers vs `7.3%` High-Stress) handing off to the 9-screen UI. |
+| **06** | **Project Wireframe** | M. Lotfy | Unified `1920 × 1080` 9-screen Power BI wireframe + 4-step diagnostic user journey (`01 → 09`). |
+| **07** | **End Users + Features** | M. Kamel | Personas (Bank Examiners, ALCO/CROs, Equity Analysts) mapped to core features (`1 to 5 quarters` ahead of failure/wind-down). |
+| **08** | **Data Structure** | Abdalatyf | MySQL Star Schema (`1,190` bank-quarters, `FRC` 50q), 4-tier cohort (`Large National Banks`), tolerances (`<= 0.1% test_08`, `<= $1K test_09`). |
+| **09** | **Languages + Frameworks** | Abdalatyf | `Python 3.12`, `SQL`, `DAX`, `Pandas/NumPy`, `MySQL`, `Power BI`, `Figma`, `FFIEC CDR`, `FRED`, `Yahoo Finance`, parameterized queries. |
+| **10** | **Live Backtest & QA** | Ibrahim / Omar | 4-casualty table (`1st Ever RED`, `Final Run`, `Lead`, `Total RED / Q4 Score`), `31/31` QA tests, `0/660` sound peers vs `22/300 (7.3%)` High-Stress. |
+| **11** | **Deliverables & Schedule** | Abdalatyf | Milestones 1–4 (`16 Oct → 04 Dec 2026`), Docs `01–07`, Python ETL, 9-Page BI & GitHub/ZIP artifacts. |
+| **12** | **Project Team + Roles** | All | 6-member team (no personal IDs/emails), Lotfy & Hazem updated roles, Power BI screen ownership (`Ibrahim 01/02/08`, `Kamel 03/04/09`, `Omar 05/06/07`). |
+| **13** | **Limitations & Caveats** | Hazem / Abdalatyf | Small sample (`n=4`), retrospective hindsight grouping, ~30-day FFIEC lag, chronic flags (`FRC`/`SBNY`), bank-level vs BHC, no AOCI opt-out flag. |
+| **14** | **Thank You & Citations** | Abdalatyf | Official citations (FFIEC CDR, FDIC PCA & Failure Records, FRED `DFF`, Yahoo Finance) & GitHub URL. |
 
 #### Anticipated Panel Questions & Prepared Defense Answers
 * **Q1: Why did you stop the quarterly financial panel at Q4 2022 rather than March 2023?**
