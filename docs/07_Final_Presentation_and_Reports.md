@@ -113,3 +113,13 @@ The final **15-minute DEPI defense presentation** is built in the official DEPI 
   * *Defense:* In regulatory bank supervision and financial litigation, models must be fully **explainable and audit-proof**. Regulators cannot enforce capital actions based on opaque weights. Our scoring model relies on transparent accounting ratios traced directly to FFIEC MDRM Call Report lines.
 * **Q3: How do you justify modifying regulatory Tier 1 capital when banks had an official AOCI opt-out?**
   * *Defense:* The regulatory opt-out was an accounting concession, not economic solvency. During a deposit run (`L3 > 1.0x`), HTM bonds cannot be held to maturity—they must be sold at fair market value, wiping out capital (`SVB C6 = 1.65%`).
+
+---
+
+### 7.4 Video Demonstration
+
+A dedicated repository directory is reserved for the project's **4-minute Video Demonstration** (walking through the Executive Infographic, automated `31/31` QA suite, MySQL Star Schema, and interactive 9-screen Power BI dashboard):
+
+* **GitHub Video Demo Folder:** [https://github.com/abdalatyf/Financial_Risk_EWS/tree/main/video](https://github.com/abdalatyf/Financial_Risk_EWS/tree/main/video)
+* **Local Recording Guide:** `DEPI_R5_Submission/06_Video_Demo_Script_AR.md`
+
