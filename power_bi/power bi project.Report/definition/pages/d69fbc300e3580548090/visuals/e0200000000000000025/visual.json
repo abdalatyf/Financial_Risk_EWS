@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e0200000000000000025",
   "position": {
     "x": 367,
@@ -51,6 +51,25 @@
             }
           ]
         },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "KPI_Total_Assets_Latest"
+                }
+              },
+              "queryRef": "_Measures.KPI_Total_Assets_Latest",
+              "nativeQueryRef": "Total Assets ($K)",
+              "displayName": "Total Assets ($K)"
+            }
+          ]
+        },
         "X": {
           "projections": [
             {
@@ -66,6 +85,7 @@
               },
               "queryRef": "_Measures.KPI_L1_Latest",
               "nativeQueryRef": "L1 Uninsured Share (%)",
+              "active": true,
               "displayName": "L1 Uninsured Share (%)"
             }
           ]
@@ -86,25 +106,6 @@
               "queryRef": "_Measures.KPI_L3_Latest",
               "nativeQueryRef": "L3 Fragility Ratio (x)",
               "displayName": "L3 Fragility Ratio (x)"
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "KPI_Total_Assets_Latest"
-                }
-              },
-              "queryRef": "_Measures.KPI_Total_Assets_Latest",
-              "nativeQueryRef": "Total Assets ($K)",
-              "displayName": "Total Assets ($K)"
             }
           ]
         }

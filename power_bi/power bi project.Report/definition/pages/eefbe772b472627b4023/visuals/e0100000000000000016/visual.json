@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e0100000000000000016",
   "position": {
     "x": 367,
@@ -21,10 +21,10 @@
                   {
                     "value": "Message: Four March 2023 bank casualties separate cleanly into the RED tier (>= 80) by Q4 2022.",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
-                      "color": "#F8FAFC",
-                      "fontWeight": "bold"
+                      "color": "#f8fafc"
                     }
                   }
                 ]
@@ -36,7 +36,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
-                      "color": "#9FB6CC"
+                      "color": "#9fb6cc"
                     }
                   }
                 ]

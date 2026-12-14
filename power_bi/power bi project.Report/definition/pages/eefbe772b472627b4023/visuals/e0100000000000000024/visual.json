@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e0100000000000000024",
   "position": {
     "x": 367,
@@ -13,6 +13,40 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financial_risk_ews_db dim_quarter"
+                    }
+                  },
+                  "Property": "year"
+                }
+              },
+              "queryRef": "financial_risk_ews_db dim_quarter.year",
+              "nativeQueryRef": "year",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financial_risk_ews_db dim_quarter"
+                    }
+                  },
+                  "Property": "quarter_num"
+                }
+              },
+              "queryRef": "financial_risk_ews_db dim_quarter.quarter_num",
+              "nativeQueryRef": "quarter_num",
+              "active": true
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -43,25 +77,6 @@
               },
               "queryRef": "financial_risk_ews_db dim_bank.bank_name",
               "nativeQueryRef": "bank_name",
-              "active": true
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "financial_risk_ews_db dim_quarter"
-                    }
-                  },
-                  "Property": "year"
-                }
-              },
-              "queryRef": "financial_risk_ews_db dim_quarter.year",
-              "nativeQueryRef": "year",
               "active": true
             }
           ]
@@ -104,7 +119,7 @@
                 "Property": "tier_label"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           },
           {
             "field": {
@@ -117,11 +132,79 @@
                 "Property": "bank_name"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
     },
+    "expansionStates": [
+      {
+        "roles": [
+          "Columns"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "financial_risk_ews_db dim_quarter.year"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financial_risk_ews_db dim_quarter"
+                    }
+                  },
+                  "Property": "year"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "financial_risk_ews_db dim_quarter.quarter_num"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      },
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "financial_risk_ews_db dim_bank.tier_label"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "financial_risk_ews_db dim_bank"
+                    }
+                  },
+                  "Property": "tier_label"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "financial_risk_ews_db dim_bank.bank_name"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
     "objects": {
       "grid": [
         {

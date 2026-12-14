@@ -5,8 +5,10 @@
 **Group ID:** BNS5_DAT3_S1  
 **Project Name:** Financial Risk Early Warning System (EWS)  
 **Team Leader:** Abdalatyf Ahmed Ibrahim  
+**Mentor:** Bahy Adel  
+**Supervisor:** Rana Samy  
 **GitHub Repository:** [Financial_Risk_EWS](https://github.com/abdalatyf/Financial_Risk_EWS)  
-**Submission Date:** October 16, 2026  
+**Submission Date:** December 14, 2026  
 
 ---
 

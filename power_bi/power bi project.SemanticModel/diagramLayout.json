@@ -4,66 +4,66 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 562.4000244140625,
-        "y": 0
+        "x": 0,
+        "y": 76.270847955132623
       },
       "nodes": [
         {
           "location": {
             "x": 0,
-            "y": 0
+            "y": 230.40151070912964
           },
           "nodeIndex": "financial_risk_ews_db vw_powerbi_bank_risk_wide",
           "nodeLineageTag": "97cafece-1d99-47e8-afdc-9f5936167a55",
           "size": {
             "height": 300,
-            "width": 234
+            "width": 384.95271391287804
           },
           "zIndex": 1
         },
         {
           "location": {
-            "x": 123,
-            "y": 302
+            "x": 35.606323524123226,
+            "y": 693.28532422153921
           },
           "nodeIndex": "financial_risk_ews_db vw_powerbi_executive_summary",
           "nodeLineageTag": "fdb9f5cf-e4e4-441b-8792-605d6170bc48",
           "size": {
             "height": 300,
-            "width": 234
+            "width": 442.55309159016048
           },
           "zIndex": 2
         },
         {
           "location": {
-            "x": 603,
+            "x": 412.32288768899627,
             "y": 0
           },
           "nodeIndex": "financial_risk_ews_db vw_powerbi_loan_concentration",
           "nodeLineageTag": "6210b79c-7ef1-4533-8808-31e65c10f095",
           "size": {
             "height": 300,
-            "width": 234
+            "width": 506.1121290271617
           },
           "zIndex": 6
         },
         {
           "location": {
-            "x": 670,
-            "y": 297
+            "x": 1156.6238803770411,
+            "y": 972.3147727681386
           },
           "nodeIndex": "financial_risk_ews_db vw_powerbi_market_daily",
           "nodeLineageTag": "2d3f4404-1273-439e-9c30-77b300c69a1f",
           "size": {
             "height": 300,
-            "width": 234
+            "width": 428.64955215081636
           },
           "zIndex": 3
         },
         {
           "location": {
-            "x": 307,
-            "y": 0
+            "x": 557.2637099081926,
+            "y": 659.42501340888828
           },
           "nodeIndex": "financial_risk_ews_db dim_bank",
           "nodeLineageTag": "81e3f648-78d5-403e-a1c7-5e6a1023e329",
@@ -75,14 +75,14 @@
         },
         {
           "location": {
-            "x": 963.19999694824219,
-            "y": 126
+            "x": 889.70985991170949,
+            "y": 364.3463903887548
           },
           "nodeIndex": "financial_risk_ews_db dim_quarter",
           "nodeLineageTag": "cb38238f-d09b-48ab-a740-1821827b3636",
           "size": {
             "height": 200,
-            "width": 234
+            "width": 345.22831551475224
           },
           "zIndex": 5
         },
@@ -97,10 +97,23 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1531.1999969482422,
+            "y": 213
+          },
+          "nodeIndex": "dim_failure",
+          "nodeLineageTag": "9f000001-0001-4000-8000-000000000001",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 50.346892102823141,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,
